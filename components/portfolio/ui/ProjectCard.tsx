@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ExternalLink, ImageOff } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import type { Project } from "@/types";
+import { CERTIFICATIONS } from "@/data/certifications";
 import PreviewModal from "./PreviewModal";
 
 type ProjectCardProps = {
@@ -24,6 +25,9 @@ export default function ProjectCard({
   const [previewTrigger, setPreviewTrigger] = useState<HTMLElement | null>(null);
   const [imgFailed, setImgFailed] = useState(false);
   const isCertificate = variant === "certificate";
+  const cert = isCertificate
+    ? CERTIFICATIONS.find((c) => c.id === project.id || c.image === project.image)
+    : undefined;
   const tech = project.techStack ?? [];
   const visibleTech = tech.slice(0, 4);
   const remaining = tech.length - visibleTech.length;
@@ -48,6 +52,66 @@ export default function ProjectCard({
     }
   };
 
+  if (isCertificate) {
+    const certTitle = cert?.title ?? project.title;
+    const certIssuer = cert?.issuer ?? "";
+    const certDate = cert?.date ?? null;
+    const certImage = cert?.image ?? project.image;
+
+    return (
+      <article className="group relative overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift focus-within:shadow-lift">
+        <div
+          className={`cert-pixel relative aspect-[4/3] w-full overflow-hidden bg-surface-2 ${
+            imgFailed ? "" : ""
+          }`}
+        >
+          {imgFailed || !project.image ? (
+            <div className="absolute inset-0 flex items-center justify-center bg-surface-2">
+              <ImageOff className="h-8 w-8 text-subtle" />
+            </div>
+          ) : (
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              priority={priority}
+              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 480px"
+              className="object-contain transition-transform duration-700"
+              onError={() => setImgFailed(true)}
+            />
+          )}
+
+          {/* Hover / focus reveal */}
+          <div className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+            <div className="space-y-1.5">
+              <h3 className="text-base font-semibold leading-snug text-white line-clamp-2">
+                {certTitle}
+              </h3>
+              {certIssuer ? (
+                <p className="text-[12px] text-white/80">{certIssuer}</p>
+              ) : null}
+              {certDate ? (
+                <p className="text-[11px] tabular-nums text-white/60">
+                  {certDate}
+                </p>
+              ) : null}
+              <a
+                href={certImage}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="pointer-events-auto mt-2 inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-black transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              >
+                View certificate
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+    );
+  }
+
   return (
     <>
       <article
@@ -59,7 +123,11 @@ export default function ProjectCard({
         className="group relative cursor-pointer overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong"
       >
         {/* Image */}
-        <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-2">
+        <div
+          className={`relative aspect-[4/3] w-full overflow-hidden bg-surface-2 ${
+            isCertificate ? "cert-pixel" : ""
+          }`}
+        >
           {imgFailed || !project.image ? (
             <div className="absolute inset-0 flex items-center justify-center bg-surface-2">
               <ImageOff className="h-8 w-8 text-subtle" />

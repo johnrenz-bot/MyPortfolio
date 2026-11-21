@@ -290,7 +290,7 @@ export const JOURNEY_CHAPTERS: Chapter[] = [
     layout: "landscape-right",
     images: [
       {
-        src: "/Image/Certificate/CORE-AI-Agent-Lab-Certificate-John-renz-Bandianon.png",
+        src: "/Image/Certificate/core-ai-agent-lab-certificate.png",
         alt: "CORE-AI Agent Lab certificate of completion for John Renz Bandianon",
         ratio: "aspect-[1.414/1]",
       },

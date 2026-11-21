@@ -433,6 +433,38 @@ img {
   box-shadow: var(--shadow-lift);
 }
 
+/* Pixelated / dithered certificate preview treatment.
+   Default state is grayscale + pixelated (downscale then upscale).
+   On hover, reveal the original full-color image. */
+.cert-pixel img {
+  filter: grayscale(1) contrast(1.15) brightness(0.92);
+  image-rendering: pixelated;
+  width: 25% !important;
+  height: 25% !important;
+  left: 37.5% !important;
+  top: 37.5% !important;
+  transform: scale(4);
+  transform-origin: center;
+  transition:
+    filter 0.5s ease,
+    transform 0.5s ease,
+    width 0.5s ease,
+    height 0.5s ease,
+    left 0.5s ease,
+    top 0.5s ease,
+    image-rendering 0s linear;
+}
+.cert-pixel:hover img,
+.group:hover .cert-pixel img {
+  filter: grayscale(0) contrast(1) brightness(1);
+  image-rendering: auto;
+  width: 100% !important;
+  height: 100% !important;
+  left: 0 !important;
+  top: 0 !important;
+  transform: scale(1);
+}
+
 .dot-grid {
   background-image: radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 22px 22px;

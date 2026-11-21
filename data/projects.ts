@@ -1,4 +1,5 @@
 import { Project } from "../types";
+import { CERTIFICATIONS } from "./certifications";
 
 export const WEB_DEVELOPMENT: Project[] = [
   {
@@ -493,112 +494,13 @@ export const GRAPHIC_DESIGNS: Project[] = [
   },
 ];
 
-export const CERTS: Project[] = [
-  {
-    id: "c-core-ai",
-    title: "CORE-AI Agent Lab Certificate",
-    href: "/Image/Certificate/CORE-AI-Agent-Lab-Certificate-John-renz-Bandianon.png",
-    image: "/Image/Certificate/CORE-AI-Agent-Lab-Certificate-John-renz-Bandianon.png",
-    description:
-      "Certificate of Completion for Agent Lab: Building AI Agents with Purpose at CORE-AI: Beyond the Skills, covering agent design, the agent loop, prompt-injection testing, and AI guardrails. Issued October 29, 2026.",
-  },
-  {
-    id: "c1",
-    title: "Google UX Certification",
-    href: "/Image/Certificate/GoogleUX.jpg",
-    image: "/Image/Certificate/GoogleUX.jpg",
-    description:
-      "Google UX Design Certification focused on user research, wireframing, prototyping, and usability testing in real-world product design workflows.",
-  },
-  {
-    id: "c2",
-    title: "DICT UI/UX Certification",
-    href: "/Image/Certificate/DICT-UIUX.jpg",
-    image: "/Image/Certificate/DICT-UIUX.jpg",
-    description:
-      "DICT UI/UX Design Certification covering core principles of interface design, user experience workflows, and practical application of design thinking methodologies.",
-  },
-  {
-    id: "c9",
-    title: "Alpha Centauri Certification",
-    href: "https://www.alphacentauri.ph/certification",
-    image: "/Image/Certificate/Alpha.jpg",
-    description:
-      "UI/UX design internship certification demonstrating hands-on experience in interface design, user experience principles, and applied design execution in a real-world project environment.",
-  },
-  {
-    id: "c7",
-    title: "BoxHive Certification",
-    href: "https://www.boxhive.com/certification",
-    image: "/Image/Certificate/BoxHive.png",
-    description:
-      "Internship certification from BoxHive Digital Solutions Co., involving UI/UX design, graphic design (mockups and event posters), software testing, and technical documentation for a mobile application project.",
-  },
-  {
-    id: "c3",
-    title: "Canva Graphic Design Certificate",
-    href: "https://www.canva.com/design-school/certification-award/198b01d5-617f-440d-b42e-453aedc794df",
-    image: "/Image/Certificate/Canva.png",
-    description:
-      "Certification demonstrating proficiency in graphic design using Canva, including layout composition, branding, and visual communication principles.",
-  },
-  {
-    id: "c8",
-    title: "IxDF Membership Certificate",
-    href: "https://ixdf.org/members/john-renz-bandianon/certificate/membership",
-    image: "/Image/Certificate/IxDF.jpg",
-    description:
-      "Official membership from the Interaction Design Foundation (IxDF), recognizing active participation in the global UX/UI and interaction design community.",
-  },
-  {
-    id: "c4",
-    title: "Accenture – Skills to Succeed",
-    href: "/Image/Certificate/S2.jpg",
-    image: "/Image/Certificate/S2.jpg",
-    description:
-      "Professional development certification focused on workplace readiness, communication skills, and foundational career competencies.",
-  },
-  {
-    id: "c5",
-    title: "Java Programming Certificate",
-    href: "/Image/Certificate/java.jpg",
-    image: "/Image/Certificate/java.jpg",
-    description:
-      "Certification covering Java programming fundamentals including object-oriented programming, syntax, and basic application development.",
-  },
-  {
-    id: "c6",
-    title: "Oracle Certified",
-    href: "/Image/Certificate/oracle.jpg",
-    image: "/Image/Certificate/oracle.jpg",
-    description:
-      "Certification in Oracle database fundamentals, including data management, SQL queries, and database structure operations.",
-  },
-  {
-    id: "c-gdg",
-    title: "GDG on Campus Certificate",
-    href: "/Image/Certificate/Certificate - gdg Google Delopever Group.jpg",
-    image: "/Image/Certificate/Certificate - gdg Google Delopever Group.jpg",
-    description:
-      "Certificate of participation from Google Developer Groups (GDG) on Campus, recognizing active involvement in the developer community and GDG DevFest events.",
-  },
-  {
-  id: "c-datacamp-snowflake",
-  title: "Introduction to Snowflake - DataCamp",
-  href: "/Image/Certificate/certificate-datacamp(snowflake).png",
-  image: "/Image/Certificate/certificate-datacamp(snowflake).png",
-  description:
-    "Statement of Accomplishment from DataCamp for successfully completing the 2-hour Introduction to Snowflake course on October 30, 2026.",
-},
-{
-  id: "c-datacamp-snowflake-sql",
-  title: "Introduction to Snowflake SQL - DataCamp",
-  href: "/Image/Certificate/certificate-datacamp(snowflakeSQL).png",
-  image: "/Image/Certificate/certificate-datacamp(snowflakeSQL).png",
-  description:
-    "Statement of Accomplishment from DataCamp for successfully completing the 2-hour Introduction to Snowflake SQL course on October 30, 2026.",
-},
-];
+export const CERTS: Project[] = CERTIFICATIONS.map((cert) => ({
+  id: cert.id,
+  title: cert.title,
+  href: cert.href,
+  image: cert.image,
+  description: cert.description,
+}));
 
 export const WORK_CATEGORIES = [
   {

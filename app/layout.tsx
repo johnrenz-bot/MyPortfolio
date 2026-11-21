@@ -121,7 +121,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body className="antialiased isolate bg-bg text-ink font-sans selection:bg-ink selection:text-bg">
+      <body
+  className="antialiased isolate bg-bg text-ink font-sans selection:bg-ink selection:text-bg"
+  suppressHydrationWarning
+>
         <div className="global-dot-grid" aria-hidden="true" />
         <ThemeProvider>
           <BackToTop />

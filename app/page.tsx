@@ -8,6 +8,7 @@ import ProjectCarouselCard from "@/components/portfolio/ui/ProjectCarouselCard";
 import CvTrigger from "@/components/portfolio/ui/CvTrigger";
 import ViewProjectsButton from "@/components/portfolio/home/ViewProjectsButton";
 import ExperienceTimeline from "@/components/portfolio/home/ExperienceTimeline";
+import CertificationsSection from "@/components/portfolio/home/CertificationsSection";
 
 const STATS = [
   { value: "10+", label: "Projects" },
@@ -145,6 +146,9 @@ export default function HomePage() {
       <div className="border-t border-line pt-8 sm:pt-10">
         <ExperienceTimeline />
       </div>
+
+      {/* Certifications & professional learning */}
+      <CertificationsSection />
 
       {/* Explore */}
       <section className="border-t border-line pt-8 sm:pt-10">

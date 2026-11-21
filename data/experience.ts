@@ -9,7 +9,7 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     period: "June 2026 – August 2026",
     logo: "/Image/CompanyLogo/phoenix.jpg",
     link: "https://www.facebook.com/phoenixpalmempire",
-    certificate: "/Image/Certificate/BizDev Certificate - John renz.png",
+    certificate: "/Image/Certificate/sun-life-business-development-internship-certificate.png",
     certificateMeta: {
       orientation: "landscape",
       caption: "Sun Life Certificate of Completion — Business Development Team, Team Padua",
@@ -32,7 +32,7 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     type: "Internship",
     period: "March 2026 – June 2026",
     logo: "/Image/CompanyLogo/Alpha.png",
-    certificate: "/Image/Certificate/Alpha.jpg",
+    certificate: "/Image/Certificate/alpha-centauri-internship-certificate.jpg",
     certificateMeta: {
       orientation: "portrait",
       caption: "Alpha Centauri Garments — UI/UX design internship certification",
@@ -55,7 +55,7 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     type: "Volunteer",
     period: "March 2026 – May 2026",
     logo: "/Image/CompanyLogo/Boxhive.jpg",
-    certificate: "/Image/Certificate/BoxHive.png",
+    certificate: "/Image/Certificate/boxhive-internship-certificate.png",
     certificateMeta: {
       orientation: "landscape",
       caption: "BoxHive Digital Solutions — UI/UX design and QA internship certification",

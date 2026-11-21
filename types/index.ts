@@ -90,6 +90,16 @@ export interface Project {
   screenshots?: string[];
 }
 
+export interface Certification {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string | null;
+  image: string;
+  href: string;
+  description: string;
+}
+
 export interface Category {
   key: string;
   label: string;
