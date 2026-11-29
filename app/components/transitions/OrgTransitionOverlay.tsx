@@ -20,11 +20,11 @@ export function OrgTransitionOverlay({
 
   return (
     <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
+      initial={{ opacity: 0, scale: 0.99 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 1.015 }}
       transition={{
-        duration: shouldReduceMotion ? 0.12 : 0.38,
+        duration: shouldReduceMotion ? 0.12 : 0.5,
         ease: EASE,
       }}
       className="fixed inset-0 z-[10000] touch-none select-none overflow-hidden bg-[#050608] text-white"
@@ -50,7 +50,7 @@ export function OrgTransitionOverlay({
           initial={{ scaleX: 0, opacity: 0 }}
           animate={{ scaleX: 1, opacity: 1 }}
           transition={{
-            duration: shouldReduceMotion ? 0 : 0.95,
+            duration: shouldReduceMotion ? 0 : 1.1,
             delay: shouldReduceMotion ? 0 : 0.12,
             ease: EASE,
           }}
@@ -60,7 +60,7 @@ export function OrgTransitionOverlay({
           initial={{ scaleX: 0, opacity: 0 }}
           animate={{ scaleX: 1, opacity: 1 }}
           transition={{
-            duration: shouldReduceMotion ? 0 : 0.95,
+            duration: shouldReduceMotion ? 0 : 1.1,
             delay: shouldReduceMotion ? 0 : 0.22,
             ease: EASE,
           }}
@@ -70,7 +70,7 @@ export function OrgTransitionOverlay({
           initial={{ scaleY: 0, opacity: 0 }}
           animate={{ scaleY: 1, opacity: 1 }}
           transition={{
-            duration: shouldReduceMotion ? 0 : 0.9,
+            duration: shouldReduceMotion ? 0 : 1.05,
             delay: shouldReduceMotion ? 0 : 0.18,
             ease: EASE,
           }}
@@ -80,7 +80,7 @@ export function OrgTransitionOverlay({
           initial={{ scaleY: 0, opacity: 0 }}
           animate={{ scaleY: 1, opacity: 1 }}
           transition={{
-            duration: shouldReduceMotion ? 0 : 0.9,
+            duration: shouldReduceMotion ? 0 : 1.05,
             delay: shouldReduceMotion ? 0 : 0.26,
             ease: EASE,
           }}
@@ -133,7 +133,7 @@ export function OrgTransitionOverlay({
               filter: "grayscale(0) brightness(1)",
             }}
             transition={{
-              duration: shouldReduceMotion ? 0.01 : 1.15,
+              duration: shouldReduceMotion ? 0.01 : 1.25,
               delay: shouldReduceMotion ? 0 : 0.18,
               ease: EASE,
             }}
@@ -158,7 +158,7 @@ export function OrgTransitionOverlay({
               <motion.div
                 initial={{ x: "-180%" }}
                 animate={{ x: "180%" }}
-                transition={{ duration: 1.05, delay: 0.62, ease: EASE }}
+                transition={{ duration: 1.2, delay: 0.68, ease: EASE }}
                 className="absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/35 to-transparent blur-sm"
               />
             </div>
@@ -169,8 +169,8 @@ export function OrgTransitionOverlay({
           initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
-            duration: shouldReduceMotion ? 0.01 : 0.65,
-            delay: shouldReduceMotion ? 0 : 0.55,
+            duration: shouldReduceMotion ? 0.01 : 0.72,
+            delay: shouldReduceMotion ? 0 : 0.62,
             ease: EASE,
           }}
           className="relative z-10 max-w-xl"
@@ -195,7 +195,7 @@ export function OrgTransitionOverlay({
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{
-            duration: shouldReduceMotion ? 0.3 : 1.35,
+            duration: shouldReduceMotion ? 0.3 : 1.05,
             ease: "easeInOut",
           }}
           className="h-full origin-left bg-gradient-to-r from-white/20 via-white/70 to-white/20"

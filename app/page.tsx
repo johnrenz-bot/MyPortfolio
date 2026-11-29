@@ -8,6 +8,8 @@ import ProjectCarouselCard from "@/components/portfolio/ui/ProjectCarouselCard";
 import CvTrigger from "@/components/portfolio/ui/CvTrigger";
 import ViewProjectsButton from "@/components/portfolio/home/ViewProjectsButton";
 import ExperienceTimeline from "@/components/portfolio/home/ExperienceTimeline";
+import EventParticipation from "@/components/portfolio/home/EventParticipation";
+import ProfileStrip from "@/components/portfolio/home/ProfileStrip";
 import CertificationsSection from "@/components/portfolio/home/CertificationsSection";
 
 const STATS = [
@@ -146,6 +148,12 @@ export default function HomePage() {
       <div className="border-t border-line pt-8 sm:pt-10">
         <ExperienceTimeline />
       </div>
+
+      {/* Community participation */}
+      <EventParticipation />
+
+      {/* Profiles / network */}
+      <ProfileStrip />
 
       {/* Certifications & professional learning */}
       <CertificationsSection />

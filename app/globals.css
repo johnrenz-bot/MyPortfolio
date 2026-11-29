@@ -29,6 +29,7 @@
   --shadow-lift: 0 24px 60px -32px rgba(23, 23, 23, 0.3);
   --accent-gold: #ffffff;
   --accent-gold-light: #e5e5e5;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
@@ -119,7 +120,7 @@ body {
 .reveal {
   opacity: 1;
   transform: none;
-  animation: editorialReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: editorialReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .reveal.revealed {
@@ -130,20 +131,20 @@ body {
 @keyframes editorialReveal {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(24px) scale(0.995);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
 .reveal-left {
   opacity: 0;
-  transform: translateX(-40px);
+  transform: translateX(-48px);
   transition:
-    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-left.revealed {
@@ -153,10 +154,10 @@ body {
 
 .reveal-right {
   opacity: 0;
-  transform: translateX(40px);
+  transform: translateX(48px);
   transition:
-    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-right.revealed {
@@ -166,10 +167,10 @@ body {
 
 .reveal-scale {
   opacity: 0;
-  transform: scale(0.95);
+  transform: scale(0.965);
   transition:
-    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-scale.revealed {
@@ -217,7 +218,7 @@ body {
 @keyframes heroSlideUp {
   from {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(48px);
   }
   to {
     opacity: 1;
@@ -256,7 +257,7 @@ body {
 
 .hero-enter {
   opacity: 0;
-  animation: heroSlideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: heroSlideUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .hero-enter-d1 {
@@ -286,7 +287,7 @@ body {
 .line-expand {
   transform-origin: left;
   transform: scaleX(0);
-  animation: lineExpand 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+  animation: lineExpand 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
 }
 
 /* ============================================
@@ -388,6 +389,14 @@ body {
 /* Smooth image loading */
 img {
   transition: opacity 0.3s ease;
+}
+
+/* One shared easing curve keeps every small interaction feeling related. */
+a,
+button,
+[role="button"] {
+  transition-timing-function: var(--ease-smooth);
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Focus styles */

@@ -18,11 +18,11 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-/** Top-to-bottom cascading pixel reveal: ~1000ms total. */
-export const PIXEL_TRANSITION_MS = 1000;
+/** Top-to-bottom cascading pixel reveal: a clear ~1.2s sweep. */
+export const PIXEL_TRANSITION_MS = 1200;
 const PIXEL_SIZE = 8;
-const WAVE_MS = 650;
-const FADE_MS = 350;
+const WAVE_MS = 780;
+const FADE_MS = 420;
 const SAMPLE_STEP = 32;
 
 function subscribeTheme(callback: () => void) {
@@ -166,7 +166,7 @@ function buildPixels(): { pixels: Pixel[]; vw: number; vh: number; cell: number 
 }
 
 function createPixelCanvas(vw: number, vh: number): { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D } {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(vw * dpr);
   canvas.height = Math.round(vh * dpr);
@@ -189,6 +189,7 @@ function drawPixels(
   elapsed: number,
   vw: number,
   vh: number,
+  waveRgb: string,
 ) {
   ctx.clearRect(0, 0, vw, vh);
   let lastColor = "";
@@ -205,7 +206,8 @@ function drawPixels(
       ctx.fillRect(p.x, p.y, cell, cell);
     } else if (elapsed < p.delay + p.duration) {
       const t = (elapsed - p.delay) / p.duration;
-      const eased = 1 - Math.pow(1 - t, 2);
+      // Smoothstep: the leading edge eases in and settles instead of popping.
+      const eased = t * t * (3 - 2 * t);
       const alpha = Math.max(0, 1 - eased);
       if (p.color !== lastColor || lastAlpha !== alpha) {
         ctx.globalAlpha = alpha;
@@ -214,6 +216,24 @@ function drawPixels(
         lastAlpha = alpha;
       }
       ctx.fillRect(p.x, p.y, cell, cell);
+    }
+  }
+
+  // A soft scanline makes the direction and progress of the sweep unmistakable.
+  if (elapsed > 0 && elapsed < WAVE_MS + FADE_MS) {
+    const waveY = Math.min(vh, (elapsed / WAVE_MS) * vh);
+    const band = 30;
+    const fadeIn = Math.min(1, elapsed / 140);
+    const fadeOut = Math.max(0, 1 - Math.max(0, elapsed - WAVE_MS) / FADE_MS);
+    const intensity = 0.16 * fadeIn * fadeOut;
+    if (intensity > 0.001) {
+      const gradient = ctx.createLinearGradient(0, waveY - band / 2, 0, waveY + band / 2);
+      gradient.addColorStop(0, `rgba(${waveRgb},0)`);
+      gradient.addColorStop(0.5, `rgba(${waveRgb},${intensity})`);
+      gradient.addColorStop(1, `rgba(${waveRgb},0)`);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, waveY - band / 2, vw, band);
     }
   }
   ctx.globalAlpha = 1;
@@ -293,8 +313,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     canvasRef.current = canvas;
     animatingRef.current = true;
 
+    const waveRgb = newTheme === "dark" ? "255,255,255" : "23,23,23";
+
     // Paint old-theme pixels once, flip underneath in the same frame.
-    drawPixels(ctx, pixels, cell, 0, vw, vh);
+    drawPixels(ctx, pixels, cell, 0, vw, vh, waveRgb);
     applyTheme(newTheme);
     notifyThemeChange();
 
@@ -307,7 +329,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
           cancelAnimation();
           return;
         }
-        drawPixels(ctx, pixels, cell, elapsed, vw, vh);
+        drawPixels(ctx, pixels, cell, elapsed, vw, vh, waveRgb);
       } catch {
         cancelAnimation();
         return;
