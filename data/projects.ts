@@ -34,7 +34,7 @@ export const WEB_DEVELOPMENT: Project[] = [
     id: "grooveyyph-chatbot",
     title: "GrooveyyPH — AI Chatbot",
     href: "https://grooveyph.vercel.app/",
-    image: "/Image/GDG/GDG DevFest GrooveyAI.png",
+    image: "/Image/GDG/GDG DevFest AppBuild/GDG DevFest GrooveyAI.png",
     description:
       "An AI chatbot focused on Philippine performing arts — helping users explore cultural events, arts communities, and relevant performing arts information. Showcased at GDG DevFest Philippines.",
     techStack: ["AI Chatbot", "Philippine Performing Arts"],
@@ -43,7 +43,7 @@ export const WEB_DEVELOPMENT: Project[] = [
     featured: true,
     tags: ["AI", "GDG"],
     screenshots: [
-      "/Image/GDG/GDG DevFest GrooveyAI.png",
+      "/Image/GDG/GDG DevFest AppBuild/GDG DevFest GrooveyAI.png",
     ],
   },
   {

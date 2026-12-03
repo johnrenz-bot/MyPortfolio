@@ -369,7 +369,7 @@ export const JOURNEY_CHAPTERS: Chapter[] = [
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    src: "/Image/GDG/GDG DevFest GrooveyAI.png",
+    src: "/Image/GDG/GDG DevFest AppBuild/GDG DevFest GrooveyAI.png",
     alt: "GrooveyPH AI-powered performing arts discovery platform featured at GDG DevFest",
     caption: "GrooveyPH at GDG DevFest",
     note: "AI chatbot + performing arts hub",
@@ -377,7 +377,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     span: "wide",
   },
   {
-    src: "/Image/GDG/GDG DevFest AppBuild.png",
+    src: "/Image/GDG/GDG DevFest AppBuild/GDG DevFest AppBuild.png",
     alt: "App Build session at GDG DevFest",
     caption: "GDG DevFest — App Build",
     note: "Google Developer Groups, Philippines",
@@ -385,7 +385,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     span: "normal",
   },
   {
-    src: "/Image/GDG/GDG DevFest Online.png",
+    src: "/Image/GDG/GDG DevFest AppBuild/GDG DevFest Online.png",
     alt: "GDG DevFest Online session",
     caption: "GDG DevFest Online",
     note: "Google Developer Groups, Philippines",
@@ -393,7 +393,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     span: "normal",
   },
   {
-    src: "/Image/GDG/GDG DevFest Online1.png",
+    src: "/Image/GDG/GDG DevFest AppBuild/GDG DevFest Online1.png",
     alt: "GDG DevFest Online event slide",
     caption: "GDG DevFest Online — session",
     note: "Google Developer Groups, Philippines",
@@ -401,7 +401,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     span: "tall",
   },
   {
-    src: "/Image/GDG/GDG DevFest Stitch.png",
+    src: "/Image/GDG/GDG DevFest AppBuild/GDG DevFest Stitch.png",
     alt: "GDG DevFest Stitch event materials",
     caption: "GDG DevFest — Stitch",
     note: "Google Developer Groups, Philippines",

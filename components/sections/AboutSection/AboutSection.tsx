@@ -37,7 +37,7 @@ export function AboutSection() {
               <div className={styles.imageBackdrop} />
               <div className={styles.imageContainer}>
                 <Image
-                  src="/Image/profiles/profile.jpg" // Note: Fallback if grad-photo.jpg isn't perfect for this slot, using a placeholder path for now
+                  src="/Image/Journey/ME.jpg"
                   alt={BRAND.name}
                   fill
                   className={styles.image}

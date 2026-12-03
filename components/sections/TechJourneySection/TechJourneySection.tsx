@@ -49,7 +49,7 @@ export function TechJourneySection() {
             <SlideUp delay={0.4} className={styles.imageCardWrapper1}>
               <div className={styles.imageCard}>
                 <Image 
-                  src="/Image/1.jpg" 
+                  src="/Image/UI/1.jpg" 
                   alt="Tech Journey 1" 
                   fill 
                   className={styles.image}
@@ -60,7 +60,7 @@ export function TechJourneySection() {
             <SlideUp delay={0.6} className={styles.imageCardWrapper2}>
               <div className={styles.imageCard}>
                 <Image 
-                  src="/Image/2.jpg" 
+                  src="/Image/UI/2.jpg" 
                   alt="Tech Journey 2" 
                   fill 
                   className={styles.image}
@@ -71,7 +71,7 @@ export function TechJourneySection() {
             <SlideUp delay={0.8} className={styles.imageCardWrapper3}>
               <div className={styles.imageCard}>
                 <Image 
-                  src="/Image/5.jpg" 
+                  src="/Image/UI/5.jpg" 
                   alt="Tech Journey 3" 
                   fill 
                   className={styles.image}

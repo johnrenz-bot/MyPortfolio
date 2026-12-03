@@ -20,6 +20,23 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Image assets
+
+All site images live under `public/Image/`, grouped by folder (e.g. `Groove/`,
+`GDG/GDG DevFest AppBuild/`, `Certificate/`, `Community/`). References in code
+must use the full public URL path, including spaces and subfolders.
+
+Run the image checker before committing to verify every referenced image
+exists, has a valid file signature, and is correctly cased:
+
+```bash
+npm run check:images
+# focus on Groove / GrooveyPH assets only
+node scripts/check-images.mjs --groove
+```
+
+The checker never deletes or modifies image files. It only reports problems.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

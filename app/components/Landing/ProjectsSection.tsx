@@ -238,11 +238,11 @@ const FEATURED_PROJECTS = [
   {
     ...WEB_DEVELOPMENT[1],
     screenshots: [
-      "/Image/GDG/GDG DevFest GrooveyA.png",
-      "/Image/GDG/GDG DevFest GrooveyAII.png",
-      "/Image/GDG/GDG DevFest GrooveyAI3.png",
-      "/Image/GDG/GDG DevFest GrooveyAI4.png",
-      "/Image/GDG/GDG DevFest GrooveyAI5.png",
+      "/Image/GDG/GDG DevFest AppBuild/GDG DevFest GrooveyA.png",
+      "/Image/GDG/GDG DevFest AppBuild/GDG DevFest GrooveyAII.png",
+      "/Image/GDG/GDG DevFest AppBuild/GDG DevFest GrooveyAI3.png",
+      "/Image/GDG/GDG DevFest AppBuild/GDG DevFest GrooveyAI4.png",
+      "/Image/GDG/GDG DevFest AppBuild/GDG DevFest GrooveyAI5.png",
     ],
   },
   {
