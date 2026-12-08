@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import {
   PORTFOLIO_META,
+  PORTFOLIO_NAV,
   isPortfolioRoute,
 } from "@/constants/portfolio";
 import Sidebar from "./Sidebar";
@@ -22,7 +23,7 @@ function AmbientBackground() {
 function SiteFooter() {
   return (
     <footer className="mt-24 border-t border-line pt-8 pb-4">
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex flex-col gap-1.5">
           <p className="text-[14px] font-semibold text-ink">
             {PORTFOLIO_META.name}
@@ -30,7 +31,23 @@ function SiteFooter() {
           <p className="text-[14px] text-muted">
             © {new Date().getFullYear()} All rights reserved
           </p>
+          <p className="mt-1 text-[12px] text-muted">{PORTFOLIO_META.role}</p>
         </div>
+
+        <nav
+          aria-label="Footer"
+          className="flex max-w-[460px] flex-wrap items-center gap-x-5 gap-y-2"
+        >
+          {PORTFOLIO_NAV.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-[12px] text-muted transition-colors hover:text-ink"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
 
         <div className="flex items-center gap-4">
           <a

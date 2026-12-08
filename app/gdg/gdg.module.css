@@ -1,12 +1,23 @@
-/* Page-scoped details for the DevFest journal.
-   Everything visual heavy-lifting stays in the global design tokens. */
+/* ─────────────────────────────────────────────
+   GDG page — Google Developer community experience
+   Bright editorial · Google accent colors · certificates
+   ───────────────────────────────────────────── */
+
+/* Google palette (used tastefully, not copied) */
+:root,
+.frame {
+  --g-blue: #4285f4;
+  --g-red: #ea4335;
+  --g-yellow: #fbbc04;
+  --g-green: #34a853;
+}
 
 .frame {
   position: relative;
   isolation: isolate;
 }
 
-/* Whisper-quiet monochrome grain — only on photographic frames. */
+/* Whisper-quiet monochrome grain on photographic / certificate frames. */
 .grainFrame::after {
   content: "";
   position: absolute;
@@ -19,16 +30,18 @@
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-.dark .grainFrame::after {
+:global(.dark) .grainFrame::after {
   opacity: 0.14;
 }
 
-:global(:root):not(.dark) .grainFrame::after {
+:global(:root:not(.dark)) .grainFrame::after {
   mix-blend-mode: multiply;
   opacity: 0.05;
 }
 
-/* Lightbox entrance */
+/* ─────────────────────────────────────────────
+   Lightbox
+   ───────────────────────────────────────────── */
 .lightbox {
   animation: lightboxIn 0.3s ease both;
 }
@@ -57,9 +70,670 @@
   }
 }
 
+/* ─────────────────────────────────────────────
+   Hero
+   ───────────────────────────────────────────── */
+.hero {
+  overflow: hidden;
+}
+
+.shapes {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.shape {
+  position: absolute;
+  display: block;
+  opacity: 0.45;
+  animation: floatY 10s ease-in-out infinite;
+}
+
+.shapeSquare {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.shapeCircle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  animation-name: floatY;
+  animation-duration: 12s;
+}
+
+.shapeTriangle {
+  width: 14px;
+  height: 12px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  animation-duration: 14s;
+}
+
+.shapeBlue {
+  background: var(--g-blue);
+}
+
+.shapeRed {
+  background: var(--g-red);
+}
+
+.shapeYellow {
+  background: var(--g-yellow);
+}
+
+.shapeGreen {
+  background: var(--g-green);
+}
+
+.shape:nth-child(1) {
+  top: 12%;
+  left: 3%;
+}
+
+.shape:nth-child(2) {
+  top: 22%;
+  right: 4%;
+  animation-delay: 1.2s;
+}
+
+.shape:nth-child(3) {
+  top: 58%;
+  left: 6%;
+  animation-delay: 2.4s;
+}
+
+.shape:nth-child(4) {
+  top: 70%;
+  right: 7%;
+  animation-delay: 3.6s;
+}
+
+.shape:nth-child(5) {
+  top: 42%;
+  left: 48%;
+  animation-delay: 4.8s;
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(12deg);
+  }
+}
+
+.pulseDot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--g-blue);
+  animation: pulseDot 2.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.pulseDot[data-color="yellow"] {
+  background: var(--g-yellow);
+  animation-delay: 0.4s;
+}
+
+.pulseDot[data-color="green"] {
+  background: var(--g-green);
+  animation-delay: 0.8s;
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* ─────────────────────────────────────────────
+   Animated developer network
+   ───────────────────────────────────────────── */
+.networkSvg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--muted);
+}
+
+.networkEdge {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.networkEdgeFlow {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 7;
+  opacity: 0.55;
+  animation: networkFlow 4.5s linear infinite;
+}
+
+.networkNode {
+  fill: var(--muted);
+  animation: networkNodePulse 4.2s ease-in-out infinite;
+}
+
+.hubRing {
+  fill: none;
+  stroke-width: 1;
+  opacity: 0.35;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hubRingPulse 3.6s ease-in-out infinite;
+}
+
+.hubCore {
+  animation: networkNodePulse 3s ease-in-out infinite;
+}
+
+.networkLabel {
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+}
+
+@keyframes networkFlow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes networkNodePulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes hubRingPulse {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.06);
+  }
+}
+
+/* ─────────────────────────────────────────────
+   Certificate card
+   ───────────────────────────────────────────── */
+.certFigure {
+  margin: 0;
+}
+
+.certFrame {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
+  cursor: zoom-in;
+}
+
+.certFrame:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lift);
+}
+
+.certFrame:hover .certImage,
+.certFrame:focus-visible .certImage {
+  transform: scale(1.015);
+}
+
+.certFrame:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* distinct accents per certificate */
+.certFrame.variantA {
+  border-top: 3px solid var(--g-blue);
+}
+
+.certFrame.variantA:hover {
+  box-shadow:
+    var(--shadow-lift),
+    0 18px 40px -24px rgba(66, 133, 244, 0.35);
+}
+
+.certFrame.variantB {
+  border-top: 3px solid var(--g-yellow);
+}
+
+.certFrame.variantB:hover {
+  box-shadow:
+    var(--shadow-lift),
+    0 18px 40px -24px rgba(251, 188, 4, 0.35);
+}
+
+.certMat {
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgba(66, 133, 244, 0.05), transparent 70%),
+    var(--surface-2);
+  border-radius: inherit;
+}
+
+.certFrame.variantB .certMat {
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgba(251, 188, 4, 0.06), transparent 70%),
+    var(--surface-2);
+}
+
+.certImage {
+  object-fit: contain;
+  padding: 0.75rem;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.certZoomBadge {
+  position: absolute;
+  bottom: 0.9rem;
+  right: 0.9rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 9999px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.4rem 0.8rem;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+  pointer-events: none;
+  box-shadow: var(--shadow-card);
+}
+
+.certFrame:hover .certZoomBadge,
+.certFrame:focus-visible .certZoomBadge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.certCaption {
+  padding: 0.8rem 0.25rem 0;
+}
+
+/* ─────────────────────────────────────────────
+   Featured event splits
+   ───────────────────────────────────────────── */
+.featureSplit {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .featureSplit {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3.5rem;
+    align-items: center;
+  }
+}
+
+.featureTitle {
+  margin-top: 0.75rem;
+  font-family: var(--font-outfit), var(--font-inter), system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--text);
+}
+
+.featureEdition {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.accentChip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(52, 168, 83, 0.4);
+  background: rgba(52, 168, 83, 0.1);
+  color: #15803d;
+  border-radius: 9999px;
+  padding: 0.15rem 0.55rem;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+:global(.dark) .accentChip {
+  color: #86efac;
+}
+
+/* ─────────────────────────────────────────────
+   Certificate collection
+   ───────────────────────────────────────────── */
+.galleryCard {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.galleryCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lift);
+}
+
+.galleryCard[data-variant="a"] {
+  border-top: 3px solid var(--g-blue);
+}
+
+.galleryCard[data-variant="b"] {
+  border-top: 3px solid var(--g-yellow);
+}
+
+.galleryFrame {
+  position: relative;
+  display: block;
+  width: 100%;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem;
+  cursor: zoom-in;
+}
+
+.galleryZoom {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 9999px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.35rem 0.7rem;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+  pointer-events: none;
+}
+
+.galleryFrame:hover .galleryZoom,
+.galleryFrame:focus-visible .galleryZoom {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─────────────────────────────────────────────
+   Journey / timeline
+   ───────────────────────────────────────────── */
+.journeyList {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.journeyList::before {
+  content: "";
+  position: absolute;
+  left: 0.45rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--border-strong) 8%,
+    var(--border-strong) 92%,
+    transparent
+  );
+}
+
+.journeyItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1rem 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.journeyNode {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  margin-top: 1.5rem;
+  margin-left: 0.18rem;
+  position: relative;
+  z-index: 1;
+}
+
+.journeyItem.devfest .journeyNode {
+  background: var(--g-blue);
+  box-shadow: 0 0 0 4px rgba(66, 133, 244, 0.15);
+}
+
+.journeyItem.cloud .journeyNode {
+  background: var(--g-yellow);
+  box-shadow: 0 0 0 4px rgba(251, 188, 4, 0.18);
+}
+
+.journeyCard {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  padding: 1.4rem 1.5rem;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.journeyCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lift);
+}
+
+.journeyItem.devfest .journeyCard {
+  border-left: 3px solid rgba(66, 133, 244, 0.55);
+}
+
+.journeyItem.cloud .journeyCard {
+  border-left: 3px solid rgba(251, 188, 4, 0.6);
+}
+
+@media (min-width: 1024px) {
+  .journeyCard {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 1.75rem;
+    align-items: center;
+  }
+}
+
+.journeyMain {
+  min-width: 0;
+}
+
+.journeyDate {
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.journeyTitle {
+  font-family: var(--font-outfit), var(--font-inter), system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  color: var(--text);
+  line-height: 1.05;
+}
+
+.journeyType {
+  border: 1px solid var(--border-strong);
+  border-radius: 9999px;
+  padding: 0.25rem 0.6rem;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.journeyItem.devfest .journeyType {
+  color: #1d4ed8;
+  border-color: rgba(66, 133, 244, 0.45);
+  background: rgba(66, 133, 244, 0.1);
+}
+
+.journeyItem.cloud .journeyType {
+  color: #b45309;
+  border-color: rgba(251, 188, 4, 0.5);
+  background: rgba(251, 188, 4, 0.12);
+}
+
+:global(.dark) .journeyItem.devfest .journeyType {
+  color: #93bbf8;
+}
+
+:global(.dark) .journeyItem.cloud .journeyType {
+  color: #fcd34d;
+}
+
+.journeyDescription {
+  margin-top: 0.75rem;
+  max-width: 42rem;
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.journeyLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  transition: color 0.3s ease;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.journeyLink:hover {
+  color: var(--text);
+}
+
+.journeyCert {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface-2);
+  padding: 0.6rem;
+  cursor: zoom-in;
+  transition:
+    border-color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.journeyCert:hover,
+.journeyCert:focus-visible {
+  border-color: var(--border-strong);
+}
+
+/* ─────────────────────────────────────────────
+   Reduced motion
+   ───────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .lightbox,
-  .lightboxImage {
+  .lightboxImage,
+  .networkEdgeFlow,
+  .networkNode,
+  .hubRing,
+  .hubCore,
+  .shape,
+  .pulseDot {
     animation: none !important;
+  }
+
+  .certFrame,
+  .certImage,
+  .certZoomBadge,
+  .galleryCard,
+  .galleryZoom,
+  .journeyCard,
+  .journeyCert,
+  .journeyLink {
+    transition: none !important;
+  }
+
+  .certFrame:hover,
+  .galleryCard:hover,
+  .journeyCard:hover {
+    transform: none !important;
+  }
+
+  .certFrame:hover .certImage,
+  .certFrame:focus-visible .certImage {
+    transform: none !important;
+  }
+
+  .networkEdgeFlow {
+    stroke-dasharray: none;
   }
 }

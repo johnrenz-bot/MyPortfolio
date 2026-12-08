@@ -1,0 +1,413 @@
+/* Fullscreen immersive certificate viewer */
+
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: #050506;
+  color: #f5f5f4;
+  overflow: hidden;
+  animation: viewerIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  isolation: isolate;
+}
+
+@keyframes viewerIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 50% at 50% 8%, rgba(59, 130, 246, 0.08), transparent 60%),
+    radial-gradient(45% 45% at 50% 110%, rgba(251, 191, 36, 0.05), transparent 65%),
+    linear-gradient(180deg, #08090c 0%, #050506 55%, #040405 100%);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(75% 70% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+  pointer-events: none;
+}
+
+/* ───────── Top bar ───────── */
+.topBar {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  padding-top: max(0.85rem, env(safe-area-inset-top));
+  background: linear-gradient(to bottom, rgba(4, 4, 5, 0.85), transparent);
+  backdrop-filter: blur(8px);
+}
+
+@media (min-width: 640px) {
+  .topBar {
+    padding-inline: 1.5rem;
+  }
+}
+
+.topLeft {
+  min-width: 0;
+  flex: 1;
+}
+
+.title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 640px) {
+  .title {
+    font-size: 0.9rem;
+  }
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  margin-top: 0.25rem;
+  min-width: 0;
+}
+
+.counter {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.5);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.38);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 40ch;
+}
+
+.topRight {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .topRight {
+    gap: 0.45rem;
+  }
+}
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.iconButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+.iconButton:focus-visible {
+  outline: 2px solid rgba(147, 197, 253, 0.7);
+  outline-offset: 2px;
+}
+
+.iconButton:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.iconButton:disabled:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.divider {
+  width: 1px;
+  height: 1.25rem;
+  background: rgba(255, 255, 255, 0.14);
+  margin-inline: 0.2rem;
+  flex-shrink: 0;
+}
+
+/* hide some controls on tiny screens to keep toolbar usable */
+@media (max-width: 480px) {
+  .kicker {
+    display: none;
+  }
+}
+
+/* ───────── Side navigation ───────── */
+.sideButton {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(6px);
+  color: rgba(255, 255, 255, 0.75);
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+@media (min-width: 640px) {
+  .sideButton {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+.sideButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #fff;
+}
+
+.sideButton:focus-visible {
+  outline: 2px solid rgba(147, 197, 253, 0.7);
+  outline-offset: 2px;
+}
+
+.sideLeft {
+  left: 0.5rem;
+}
+
+.sideRight {
+  right: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .sideLeft {
+    left: 1.25rem;
+  }
+  .sideRight {
+    right: 1.25rem;
+  }
+}
+
+/* ───────── Stage ───────── */
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5rem 3.25rem 5.5rem;
+}
+
+@media (min-width: 640px) {
+  .stage {
+    padding-inline: 5rem;
+    padding-top: 5rem;
+    padding-bottom: 7rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .stage {
+    padding-inline: 6rem;
+  }
+}
+
+.imageShell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: min(1100px, 92vw);
+  max-height: 100%;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  cursor: zoom-in;
+  animation: imageIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 0.05s;
+}
+
+.imageShell[data-zoomed="true"] {
+  cursor: grab;
+}
+
+.imageShell[data-zoomed="true"]:active {
+  cursor: grabbing;
+}
+
+@keyframes imageIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.image {
+  object-fit: contain !important;
+  object-position: center;
+  transform-origin: center;
+  will-change: transform;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* while actively dragging, don't smooth pan */
+.imageShell[data-zoomed="true"] .image {
+  transition: transform 0.05s linear;
+}
+
+/* ───────── Bottom ───────── */
+.bottom {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  background: linear-gradient(to top, rgba(4, 4, 5, 0.85), transparent);
+}
+
+.description {
+  max-width: 60ch;
+  text-align: center;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.instruction {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+  text-align: center;
+}
+
+/* thumbnails */
+.thumbs {
+  display: flex;
+  gap: 0.4rem;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.25rem 0.5rem;
+  scrollbar-width: none;
+}
+
+.thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 44px;
+  padding: 3px;
+  border-radius: 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  opacity: 0.55;
+  transition:
+    opacity 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.thumb:hover {
+  opacity: 0.9;
+}
+
+.thumbActive {
+  opacity: 1;
+  border-color: rgba(147, 197, 253, 0.55);
+}
+
+@media (max-width: 640px) {
+  .description {
+    display: none;
+  }
+
+  .stage {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* ───────── Reduced motion ───────── */
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .imageShell,
+  .image,
+  .lightbox,
+  .lightboxImage {
+    animation: none !important;
+    transition: none !important;
+  }
+}

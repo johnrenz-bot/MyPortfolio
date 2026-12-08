@@ -1,35 +1,39 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check, ChevronDown, ExternalLink } from "lucide-react";
 import { WORK_EXPERIENCE } from "@/data/experience";
 
 const EXPERIENCE_TAGS: Record<string, string[]> = {
-  "Sun Life Financial Philippines": ["Operations", "Documentation", "Tracking"],
-  "Alpha Centauri Garments": ["Figma", "Design System", "Prototyping"],
-  "BoxHive Digital Solutions": ["Figma", "QA Testing", "Prototypes"],
-  "STI College": ["Next.js", "Supabase", "Full-Stack"],
+  "Sun Life of Canada (Philippines), Inc.": ["Full-Stack", "RBAC", "Client Portal"],
+  "Alpha Centauri Garments": ["Figma", "Wireframes", "Design Specs"],
+  "BoxHive Digital Solutions": ["QA", "UI Checks", "Defects"],
+  "STI College San Jose del Monte": ["REST APIs", "RBAC", "Capstone"],
 };
 
 /** Short, right-aligned date labels — newest first. */
 const SHORT_DATES: Record<string, string> = {
-  "Sun Life Financial Philippines": "Jun – Aug 2026",
+  "Sun Life of Canada (Philippines), Inc.": "Jun – Jul 2026",
   "Alpha Centauri Garments": "Mar – Jun 2026",
-  "BoxHive Digital Solutions": "Mar – May 2026",
-  "STI College": "Mar – Nov 2025",
+  "BoxHive Digital Solutions": "Apr – Jun 2026",
+  "STI College San Jose del Monte": "Mar – Nov 2025",
 };
 
+function subscribeMotion(callback: () => void): () => void {
+  if (typeof window === "undefined" || !window.matchMedia) return () => {};
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+function getMotionSnapshot(): boolean {
+  if (typeof window === "undefined" || !window.matchMedia) return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setReduced(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-  return reduced;
+  return useSyncExternalStore(subscribeMotion, getMotionSnapshot, () => false);
 }
 
 export default function ExperienceTimeline() {
@@ -44,8 +48,6 @@ export default function ExperienceTimeline() {
 
   useEffect(() => {
     if (reduced) {
-      setVisible(WORK_EXPERIENCE.map(() => true));
-      setActiveCount(WORK_EXPERIENCE.length);
       if (progressRef.current) progressRef.current.style.height = "100%";
       return;
     }
@@ -143,10 +145,10 @@ export default function ExperienceTimeline() {
 
   return (
     <section aria-labelledby="home-experience-heading" className="max-w-[960px]">
-      <div className="flex items-baseline justify-between gap-4">
-        <h2 id="home-experience-heading" className="text-[14px] font-medium text-muted">
-          Experience
-        </h2>
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-3">
+        <div className="mb-4 flex items-center gap-3 pb-0">
+          <span className="font-mono text-[10px] tracking-[0.2em] text-muted">— Experience</span>
+        </div>
         <Link
           href="/experience"
           className="group inline-flex shrink-0 items-center gap-1.5 text-[14px] font-medium text-muted transition-colors hover:text-ink"
@@ -154,6 +156,18 @@ export default function ExperienceTimeline() {
           See full experience
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </Link>
+      </div>
+
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="max-w-[52ch]">
+          <h2 id="home-experience-heading" className="heading-section text-[clamp(1.5rem,3.4vw,2.3rem)] text-ink">
+            Experience That Shaped My Practice.
+          </h2>
+          <p className="mt-3 text-[14px] leading-relaxed text-muted">
+            Learning through real projects, collaborative environments, and hands-on professional
+            experiences.
+          </p>
+        </div>
       </div>
 
       <div ref={containerRef} className="relative mt-8">
@@ -173,8 +187,8 @@ export default function ExperienceTimeline() {
 
         <ol className="relative flex flex-col">
           {WORK_EXPERIENCE.map((exp, index) => {
-            const active = index < activeCount;
-            const isVisible = visible[index] ?? false;
+            const active = reduced || index < activeCount;
+            const isVisible = reduced || (visible[index] ?? false);
             const tags = (EXPERIENCE_TAGS[exp.company] ?? []).slice(0, 3);
             const shortDate = SHORT_DATES[exp.company] ?? exp.period;
             return (
@@ -208,6 +222,9 @@ export default function ExperienceTimeline() {
                     isVisible ? "translate-y-0 opacity-100" : "translate-y-[18px] opacity-0"
                   } min-w-0 flex-1`}
                 >
+                  <p className="mb-1.5 font-mono text-[10px] tracking-[0.18em] text-muted">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
                   <div className="flex flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between lg:gap-4">
                     <div className="min-w-0">
                       <h3 className="text-[16px] font-semibold leading-snug text-ink">

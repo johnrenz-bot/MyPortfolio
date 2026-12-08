@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, GraduationCap, Mail, MapPin, Phone, ScrollText, ShieldCheck } from "lucide-react";
 import { HERO_DATA } from "@/data/hero";
 import { EDUCATION } from "@/data/education";
-import { CERTIFICATES } from "@/data/certificates";
+import { CERTIFICATIONS } from "@/data/certifications";
 import PageHeader from "@/components/portfolio/ui/PageHeader";
 import SectionHeading from "@/components/portfolio/ui/SectionHeading";
 import Tag from "@/components/portfolio/ui/Tag";
@@ -123,7 +123,7 @@ export default function AboutPage() {
             {[
               { label: "Location", value: HERO_DATA.location, href: null, icon: MapPin },
               { label: "Email", value: HERO_DATA.email, href: `mailto:${HERO_DATA.email}`, icon: Mail },
-              { label: "Phone", value: HERO_DATA.phone, href: `tel:${HERO_DATA.phone}`, icon: Phone },
+              { label: "Phone", value: HERO_DATA.phone, href: `tel:${HERO_DATA.phone.replace(/\s+/g, "")}`, icon: Phone },
               { label: "Status", value: "Open to full-time & remote roles", href: null, icon: ShieldCheck },
             ].map((item) => (
               <div key={item.label} className="bg-surface p-4 min-h-[72px]">
@@ -156,7 +156,7 @@ export default function AboutPage() {
           index="03.1"
           label="Education"
           title="The academic foundation."
-          description="A BSIT degree from STI College San Jose del Monte (2022 — 2026), supported by industry training in UX, ERP systems, system administration and Java foundations."
+          description="A BSIT degree from STI College San Jose del Monte, Bulacan (August 2022 – July 2026), supported by verified certificates, course completion, professional learning, and community activities."
         />
         <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
           <article className="surface-card p-6 sm:p-8 flex flex-col">
@@ -194,7 +194,7 @@ export default function AboutPage() {
               <div className="rounded-xl border border-line bg-surface p-5">
                 <p className="eyebrow">Credentials</p>
                 <p className="mt-3 font-display text-2xl font-extrabold tracking-[-0.03em] text-ink">
-                  {CERTIFICATES.length}
+                  {CERTIFICATIONS.length}
                 </p>
                 <p className="mt-1 text-[12px] text-muted">Training &amp; certifications</p>
               </div>
@@ -207,23 +207,21 @@ export default function AboutPage() {
               Programs that added practical, job-ready skills alongside the degree.
             </p>
             <ol className="mt-4 divide-y divide-line rounded-xl border border-line bg-surface">
-              {CERTIFICATES.map((certificate, index) => {
-                const [name, ...rest] = certificate.split(" — ");
-                return (
-                  <li key={certificate} className="group flex gap-4 p-4 sm:p-5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-2 text-[14px] font-semibold tabular-nums text-muted">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[13px] font-bold leading-snug text-ink">{name}</p>
-                      {rest.length > 0 ? (
-                        <p className="mt-1 text-[12px] leading-relaxed text-muted">{rest.join(" — ")}</p>
-                      ) : null}
-                    </div>
-                    <ScrollText className="ml-auto h-3.5 w-3.5 shrink-0 text-subtle transition-colors group-hover:text-ink" />
-                  </li>
-                );
-              })}
+              {CERTIFICATIONS.map((certificate, index) => (
+                <li key={certificate.id} className="group flex gap-4 p-4 sm:p-5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-2 text-[14px] font-semibold tabular-nums text-muted">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[13px] font-bold leading-snug text-ink">{certificate.title}</p>
+                    <p className="mt-1 text-[12px] leading-relaxed text-muted">
+                      {certificate.issuer}
+                      {certificate.date ? ` · ${certificate.date}` : ""}
+                    </p>
+                  </div>
+                  <ScrollText className="ml-auto h-3.5 w-3.5 shrink-0 text-subtle transition-colors group-hover:text-ink" />
+                </li>
+              ))}
             </ol>
             <Link
               href="/work"

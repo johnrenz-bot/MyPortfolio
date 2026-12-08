@@ -2,10 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowUpRight, ExternalLink, X } from "lucide-react";
+import { useCallback, useState } from "react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { CERTIFICATIONS } from "@/data/certifications";
 import type { Certification } from "@/types";
+import CertificateViewer, {
+  type CertificateViewerItem,
+} from "@/components/portfolio/ui/CertificateViewer";
 
 /** Intrinsic dimensions keep each certificate at its natural shape — no crop, no stretch. */
 const DIMENSIONS: Record<string, { width: number; height: number }> = {
@@ -32,7 +35,7 @@ const GALLERY_SIZES =
   "(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw";
 
 /* ─────────────────────────────────────────────────────────────
-   CERTIFICATE TILE — image only, no surrounding card
+   CERTIFICATE TILE — preview + title, opens fullscreen viewer
    ───────────────────────────────────────────────────────────── */
 
 function CertificateTile({
@@ -76,166 +79,35 @@ function CertificateTile({
           <ExternalLink className="h-3.5 w-3.5 shrink-0 text-white/90" />
         </span>
       </span>
+      <span className="mt-3 block min-w-0">
+        <span className="block text-[12px] font-semibold leading-snug text-ink sm:text-[13px]">
+          {cert.title}
+        </span>
+        <span className="mt-1 inline-flex items-center gap-1 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted">
+          View certificate
+          <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+        </span>
+      </span>
     </button>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────
-   LIGHTBOX
-   ───────────────────────────────────────────────────────────── */
-
-function CertificateLightbox({
-  index,
-  isOpen,
-  onClose,
-  onStep,
-}: {
-  index: number;
-  isOpen: boolean;
-  onClose: () => void;
-  onStep: (direction: 1 | -1) => void;
-}) {
-  const dialogRef = useRef<HTMLDivElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const cert = CERTIFICATIONS[index];
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const previouslyFocused = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
-    const focusFrame = window.requestAnimationFrame(() => closeRef.current?.focus());
-    document.body.style.overflow = "hidden";
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        onClose();
-      } else if (event.key === "ArrowRight") {
-        event.preventDefault();
-        onStep(1);
-      } else if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        onStep(-1);
-      } else if (event.key === "Tab") {
-        const buttons = dialogRef.current?.querySelectorAll<HTMLElement>("button, a[href]");
-        if (!buttons || buttons.length === 0) return;
-        const first = buttons[0];
-        const last = buttons[buttons.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    };
-
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      window.cancelAnimationFrame(focusFrame);
-      document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previousOverflow;
-      previouslyFocused?.focus();
-    };
-  }, [isOpen, onClose, onStep]);
-
-  const navButton =
-    "absolute top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-white/15 bg-black/35 text-white/75 transition-colors duration-300 hover:border-white/40 hover:bg-black/60 hover:text-white focus-visible:text-white sm:h-11 sm:w-11";
-
-  return (
-    <div
-      ref={dialogRef}
-      role="dialog"
-      aria-modal={isOpen ? true : undefined}
-      aria-hidden={!isOpen}
-      aria-label={isOpen ? `Certificate preview: ${cert.title}` : undefined}
-      inert={!isOpen}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-      className={`fixed inset-0 z-[100] flex flex-col bg-[#080808]/90 text-white backdrop-blur-sm transition-opacity duration-300 ease-out motion-reduce:transition-none ${
-        isOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
-      }`}
-    >
-      <div className="flex shrink-0 items-center justify-between gap-4 border-b border-white/10 px-4 py-3.5 sm:px-6">
-        <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-white">{cert.title}</p>
-          <p className="mt-0.5 truncate font-mono text-[10px] uppercase tracking-[0.12em] text-white/45">
-            {cert.issuer}
-            {cert.date ? ` · ${cert.date}` : ""}
-          </p>
-        </div>
-        <div className="flex shrink-0 items-center gap-3 sm:gap-5">
-          <span className="hidden font-mono text-[10px] tracking-[0.14em] text-white/40 sm:block">
-            {String(index + 1).padStart(2, "0")} / {String(CERTIFICATIONS.length).padStart(2, "0")}
-          </span>
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Close certificate preview"
-            className="flex h-9 w-9 items-center justify-center border border-white/15 text-white/75 transition-colors duration-300 hover:border-white/40 hover:text-white"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
-
-      <div
-        onClick={(event) => {
-          if (event.target === event.currentTarget) onClose();
-        }}
-        className="relative flex min-h-0 flex-1 items-center justify-center px-4 py-5 sm:px-16"
-      >
-        <button
-          type="button"
-          onClick={() => onStep(-1)}
-          aria-label="Previous certificate"
-          className={`${navButton} left-2 sm:left-6`}
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </button>
-        <button
-          type="button"
-          onClick={() => onStep(1)}
-          aria-label="Next certificate"
-          className={`${navButton} right-2 sm:right-6`}
-        >
-          <ArrowLeft className="h-4 w-4 rotate-180" />
-        </button>
-        <div className="pointer-events-none relative h-full w-full max-w-[1200px]">
-          <Image
-            key={cert.image}
-            src={cert.image}
-            alt={cert.title}
-            fill
-            sizes="100vw"
-            className="object-contain"
-          />
-        </div>
-      </div>
-
-      <div className="flex shrink-0 items-center justify-between gap-4 border-t border-white/10 px-4 py-3.5 sm:px-6">
-        <p className="min-w-0 truncate text-[12px] text-white/55">{cert.description}</p>
-        <a
-          href={cert.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group inline-flex shrink-0 items-center gap-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-white/70 transition-colors hover:text-white"
-        >
-          Open original
-          <ExternalLink className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </a>
-      </div>
-    </div>
   );
 }
 
 /* ─────────────────────────────────────────────────────────────
    SECTION
    ───────────────────────────────────────────────────────────── */
+
+const VIEWER_ITEMS: CertificateViewerItem[] = CERTIFICATIONS.map((cert) => ({
+  id: cert.id,
+  title: cert.title,
+  image: cert.image,
+  alt: cert.title,
+  issuer: cert.issuer,
+  date: cert.date,
+  description: cert.description,
+  kicker: "Certificate",
+  downloadSrc: cert.image,
+  href: cert.href,
+}));
 
 export default function CertificationsSection() {
   const [viewer, setViewer] = useState<{ index: number; open: boolean } | null>(null);
@@ -253,10 +125,15 @@ export default function CertificationsSection() {
       current
         ? {
             ...current,
-            index: (current.index + direction + CERTIFICATIONS.length) % CERTIFICATIONS.length,
+            index:
+              (current.index + direction + CERTIFICATIONS.length) % CERTIFICATIONS.length,
           }
         : current,
     );
+  }, []);
+
+  const selectIndex = useCallback((index: number) => {
+    setViewer((current) => ({ index, open: current?.open ?? true }));
   }, []);
 
   return (
@@ -297,11 +174,13 @@ export default function CertificationsSection() {
         ))}
       </div>
 
-      <CertificateLightbox
+      <CertificateViewer
+        open={viewer?.open === true}
+        items={VIEWER_ITEMS}
         index={viewer?.index ?? 0}
-        isOpen={viewer?.open === true}
         onClose={close}
         onStep={step}
+        onSelectIndex={selectIndex}
       />
     </section>
   );

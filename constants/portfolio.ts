@@ -46,13 +46,19 @@ export function isActiveRoute(pathname: string | null, href: string): boolean {
 
 export const PORTFOLIO_META = {
   name: "John Renz Bandianon",
+  /** Official full name as it appears on academic + professional documents. */
+  fullName: "John Renz C. Bandianon",
   shortName: "RIINZ",
   role: "Full-Stack Developer & UI/UX Designer",
+  title:
+    "Entry-Level IT Professional · Full-Stack Developer · UI/UX Designer",
   location: "Marilao, Bulacan, Philippines",
   email: "johnrenzbandianon9@gmail.com",
   phone: "+63 966 798 7702",
+  phoneHref: "+639667987702",
+  portfolio: "https://johnrenz.vercel.app/",
   github: "https://github.com/johnrenz-bot",
-  linkedin: "https://www.linkedin.com/in/john-renz-96a77728b/",
+  linkedin: "https://www.linkedin.com/in/john-renz-bandianon",
   cv: "/CV/John_Renz_Bandianon_CV.pdf",
   availability: "Open to opportunities",
 } as const;

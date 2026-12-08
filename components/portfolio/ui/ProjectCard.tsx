@@ -7,6 +7,7 @@ import { FaGithub } from "react-icons/fa6";
 import type { Project } from "@/types";
 import { CERTIFICATIONS } from "@/data/certifications";
 import PreviewModal from "./PreviewModal";
+import CertificateViewer from "./CertificateViewer";
 
 type ProjectCardProps = {
   project: Project;
@@ -23,6 +24,7 @@ export default function ProjectCard({
 }: ProjectCardProps) {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewTrigger, setPreviewTrigger] = useState<HTMLElement | null>(null);
+  const [previewIndex, setPreviewIndex] = useState(0);
   const [imgFailed, setImgFailed] = useState(false);
   const isCertificate = variant === "certificate";
   const cert = isCertificate
@@ -36,11 +38,17 @@ export default function ProjectCard({
   const openPreview = (trigger: HTMLElement | null) => {
     if (imgFailed || !project.image) return;
     setPreviewTrigger(trigger);
+    if (isCertificate) {
+      const idx = CERTIFICATIONS.findIndex(
+        (c) => c.id === project.id || c.image === project.image,
+      );
+      setPreviewIndex(Math.max(0, idx));
+    }
     setPreviewOpen(true);
   };
 
   const handleCardClick = (e: React.MouseEvent) => {
-    if ((e.target as HTMLElement).closest("a")) return;
+    if ((e.target as HTMLElement).closest("a, button")) return;
     openPreview(e.currentTarget as HTMLElement);
   };
 
@@ -56,62 +64,86 @@ export default function ProjectCard({
     const certTitle = cert?.title ?? project.title;
     const certIssuer = cert?.issuer ?? "";
     const certDate = cert?.date ?? null;
-    const certImage = cert?.image ?? project.image;
+
+    const viewerItems = CERTIFICATIONS.map((c) => ({
+      id: c.id,
+      title: c.title,
+      image: c.image,
+      alt: c.title,
+      issuer: c.issuer,
+      date: c.date,
+      description: c.description,
+      kicker: "Certificate",
+      downloadSrc: c.image,
+      href: c.href,
+    }));
 
     return (
-      <article className="group relative overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift focus-within:shadow-lift">
-        <div
-          className={`cert-pixel relative aspect-[4/3] w-full overflow-hidden bg-surface-2 ${
-            imgFailed ? "" : ""
-          }`}
+      <>
+        <article
+          className="group relative cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift focus-within:shadow-lift"
+          onClick={handleCardClick}
+          onKeyDown={handleKeyDown}
+          role="button"
+          tabIndex={0}
+          aria-label={`Open preview of ${certTitle}`}
         >
-          {imgFailed || !project.image ? (
-            <div className="absolute inset-0 flex items-center justify-center bg-surface-2">
-              <ImageOff className="h-8 w-8 text-subtle" />
-            </div>
-          ) : (
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              priority={priority}
-              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 480px"
-              className="object-contain transition-transform duration-700"
-              onError={() => setImgFailed(true)}
-            />
-          )}
+          <div className={`cert-pixel relative aspect-[4/3] w-full overflow-hidden bg-surface-2 ${imgFailed ? "" : ""}`}>
+            {imgFailed || !project.image ? (
+              <div className="absolute inset-0 flex items-center justify-center bg-surface-2">
+                <ImageOff className="h-8 w-8 text-subtle" />
+              </div>
+            ) : (
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                priority={priority}
+                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 480px"
+                className="object-contain transition-transform duration-700"
+                onError={() => setImgFailed(true)}
+              />
+            )}
 
-          {/* Hover / focus reveal */}
-          <div className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
-            <div className="space-y-1.5">
-              <h3 className="text-base font-semibold leading-snug text-white line-clamp-2">
-                {certTitle}
-              </h3>
-              {certIssuer ? (
-                <p className="text-[12px] text-white/80">{certIssuer}</p>
-              ) : null}
-              {certDate ? (
-                <p className="text-[11px] tabular-nums text-white/60">
-                  {certDate}
-                </p>
-              ) : null}
-              <a
-                href={certImage}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="pointer-events-auto mt-2 inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-black transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-              >
-                View certificate
-                <ExternalLink className="h-3 w-3" />
-              </a>
+            {/* Hover / focus reveal */}
+            <div className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+              <div className="space-y-1.5">
+                <h3 className="text-base font-semibold leading-snug text-white line-clamp-2">
+                  {certTitle}
+                </h3>
+                {certIssuer ? <p className="text-[12px] text-white/80">{certIssuer}</p> : null}
+                {certDate ? <p className="text-[11px] tabular-nums text-white/60">{certDate}</p> : null}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openPreview(e.currentTarget as HTMLElement);
+                  }}
+                  className="pointer-events-auto mt-2 inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-black transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                >
+                  View certificate
+                  <ExternalLink className="h-3 w-3" />
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      </article>
+        </article>
+
+        <CertificateViewer
+          open={previewOpen}
+          items={viewerItems}
+          index={previewIndex}
+          onClose={() => setPreviewOpen(false)}
+          onStep={(direction) =>
+            setPreviewIndex(
+              (current) => (current + direction + CERTIFICATIONS.length) % CERTIFICATIONS.length,
+            )
+          }
+          onSelectIndex={setPreviewIndex}
+        />
+      </>
     );
   }
-
   return (
     <>
       <article

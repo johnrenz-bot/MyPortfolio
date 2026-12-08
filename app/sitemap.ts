@@ -15,6 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/network', priority: 0.6 },
     { path: '/contact', priority: 0.9 },
     { path: '/Gallery', priority: 0.6 },
+    { path: '/gdg', priority: 0.7 },
+    { path: '/devcon', priority: 0.7 },
     { path: '/Resume', priority: 0.7 },
     { path: '/Groove', priority: 0.7 },
     { path: '/Reefer', priority: 0.7 },

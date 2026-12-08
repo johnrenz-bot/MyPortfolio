@@ -112,15 +112,15 @@ export const JOURNEY_CHAPTERS: Chapter[] = [
     chapter: "04",
     period: "March — June 2026",
     title: "Learning to design before I learned to argue about it",
-    kicker: "UI/UX Product Designer & Team Lead — Alpha Centauri Garments (Required School Internship / OJT)",
+    kicker: "Website UI/UX Designer — Alpha Centauri Garments (Required School Internship / OJT)",
     story: [
-      "My first internship was the required school OJT, and it put me in front of Figma for the first time. I designed responsive e-commerce and marketing interfaces for an apparel brand and then watched developers turn them into HTML/CSS, while also leading the team on design coordination.",
-      "I kept a design system so the layouts stopped drifting, documented the specs, and ran testing cycles with the devs. Seeing my own spacing decisions argued about in code was humbling and useful.",
+      "My first internship was the required school OJT, and it put me in front of Figma for the first time. I designed responsive e-commerce and marketing interfaces for an apparel brand and then watched developers turn them into HTML/CSS.",
+      "I documented the specs and ran testing cycles with the developers. Seeing my own spacing decisions argued about in code was humbling and useful.",
       "The Google UX Designer certification in the same period lined up with all of it. Wireframing, prototyping, usability testing — the vocabulary finally matched the instinct I already had.",
     ],
     takeaway:
       "Takeaway: designers and developers disagree less when the spec is specific. I stopped handing over screenshots and started handing over rules.",
-    tags: ["Figma", "Design Systems", "Wireframing", "Google UX Designer"],
+    tags: ["Figma", "Wireframing", "Prototyping", "Google UX Designer"],
     layout: "stack",
     images: [
       {
@@ -209,11 +209,11 @@ export const JOURNEY_CHAPTERS: Chapter[] = [
     chapter: "07",
     period: "June — July 2026",
     title: "Sun Life: my first build that real people used",
-    kicker: "Advisor Support Associate Intern — Sun Life, Phoenix Palm Empire (Team Padua)",
+    kicker: "Full-Stack Developer & Advisor Support Associate (ASA) Intern — Sun Life of Canada (Philippines), Inc., Phoenix Palm Branch (Team Padua)",
     story: [
       "This is the stretch I'm most careful about claiming, because it's the one where I stopped being a student and started being responsible for something.",
-      "I interned with the Advisor Services team at Sun Life Financial Philippines, Phoenix Palm Empire — Team Padua. Alongside the day-to-day admin and coordination work, I built and deployed the Team Padua Client Management Portal with Next.js, React, TypeScript, Tailwind, Supabase, and Vercel.",
-      "Authentication, role-based access for Admin / Advisor / Intern, real-time data syncing, client servicing tracking, task management, attendance, birthday greetings, a CPST prospect tracker, an analytics dashboard, and internal messaging. Advisors and admin staff used it. They also found things that were confusing, and we fixed them.",
+      "I interned at Sun Life of Canada (Philippines), Inc. — Phoenix Palm Branch (Team Padua). Alongside advisor support work, I built and deployed the Team Padua Client Management Portal with Next.js, React, TypeScript, Tailwind CSS, Supabase, PostgreSQL, and Vercel.",
+      "REST APIs, SQL queries, authentication, role-based access for Admin / Advisor / Intern, real-time data syncing, client servicing tracking, task management, attendance, birthday greetings, a CPST prospect tracker, an analytics dashboard, and internal messaging. Advisors and admin staff used it. They also found things that were confusing, and we fixed them.",
       "The rest of it was unglamorous and necessary: unit testing, debugging, code review, Git and GitHub discipline, and sitting with the people who would actually use the thing and asking what was wrong with it.",
     ],
     takeaway:
@@ -556,7 +556,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     src: "/Image/Sunlife/SunLifeIntern.jpg",
     alt: "Phoenix team in uniform on tiered seating in the office lounge",
     caption: "Team Padua, end of the internship",
-    note: "Sun Life · Phoenix Palm Empire",
+    note: "Sun Life · Phoenix Palm Branch (Team Padua)",
     tag: "Work",
     span: "wide",
   },

@@ -33,11 +33,14 @@ export const viewport: Viewport = {
 const SITE_URL = "https://johnrenz.vercel.app";
 
 const SITE_DESCRIPTION =
-  "Portfolio of John Renz Bandianon, a software developer specializing in full-stack web development, UI/UX design, and quality assurance. Explore his projects, technical experience, and creative work.";
+  "John Renz Bandianon is an entry-level IT professional, full-stack developer, and UI/UX designer. Recent BSIT graduate with experience in web applications, UI/UX, quality assurance, internships, and developer communities.";
+
+const SITE_TITLE =
+  "John Renz Bandianon | Entry-Level IT Professional, Full-Stack Developer & UI/UX Designer";
 
 export const metadata: Metadata = {
   title: {
-    default: "John Renz Bandianon | Software Developer",
+    default: SITE_TITLE,
     template: "%s | John Renz Bandianon",
   },
   description: SITE_DESCRIPTION,
@@ -73,7 +76,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    title: "John Renz Bandianon | Software Developer",
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     siteName: "John Renz Bandianon Portfolio",
     images: [
@@ -88,7 +91,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "John Renz Bandianon | Software Developer",
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     creator: "@JohnRen94949414",
     images: [

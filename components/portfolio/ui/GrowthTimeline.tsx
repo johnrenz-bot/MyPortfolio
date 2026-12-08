@@ -220,7 +220,6 @@ function AnimatedNumber({ value }: { value: number }) {
 
 export default function GrowthTimeline() {
   const reduced = useReducedMotion();
-  const stats = computeExperienceStats(WORK_EXPERIENCE);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<HTMLDivElement | null>(null);
@@ -287,17 +286,18 @@ export default function GrowthTimeline() {
         <div className="mb-4 flex items-center gap-3">
           <div className="h-[1.5px] w-8 shrink-0 bg-ink" aria-hidden="true" />
           <span className="text-[12px] font-semibold uppercase tracking-[0.16em] text-muted">
-            04.1 / Growth Timeline
+            04 / Experience
           </span>
         </div>
 
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[640px]">
             <h1 className="heading-section text-3xl leading-tight text-ink sm:text-4xl lg:text-5xl">
-              Growth Timeline
+              Experience That Shaped My Practice.
             </h1>
-            <p className="mt-4 text-sm leading-relaxed text-muted sm:whitespace-nowrap">
-              Internships across financial services, apparel e-commerce, IT and software — 2025–2026.
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              Learning through real projects, collaborative environments, and hands-on professional
+              experiences.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 lg:shrink-0">
@@ -314,29 +314,30 @@ export default function GrowthTimeline() {
               Internships
             </dt>
             <dd className="mt-1 font-display text-2xl font-extrabold tabular-nums tracking-[-0.03em] text-ink sm:text-3xl">
-              <AnimatedNumber value={stats.internships} />
+              <AnimatedNumber value={3} />
             </dd>
           </div>
           <div>
             <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-              Certificates
+              Volunteer
             </dt>
             <dd className="mt-1 font-display text-2xl font-extrabold tabular-nums tracking-[-0.03em] text-ink sm:text-3xl">
-              <AnimatedNumber value={stats.certificates} />
+              <AnimatedNumber value={1} />
             </dd>
           </div>
           <div>
             <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-              Months of experience
+              Capstone lead
             </dt>
             <dd className="mt-1 font-display text-2xl font-extrabold tabular-nums tracking-[-0.03em] text-ink sm:text-3xl">
-              <AnimatedNumber value={stats.months} />
+              <AnimatedNumber value={1} />
             </dd>
           </div>
         </dl>
       </header>
 
-      {/* Timeline */}
+      
+{/* Timeline */}
       <div ref={containerRef} className="relative">
         {/* Gradient line with faded ends */}
         <div
@@ -404,10 +405,7 @@ export default function GrowthTimeline() {
           })}
         </ol>
 
-        <p className="sr-only">
-          {stats.internships} internships, {stats.certificates} certificates, {stats.months} months of
-          experience.
-        </p>
+        <p className="sr-only">3 internships, 1 volunteer internship, 1 academic capstone leadership.</p>
       </div>
     </>
   );

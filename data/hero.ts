@@ -6,7 +6,7 @@ export const HERO_DATA: HeroData = {
   location: "Marilao, Bulacan, Philippines",
   email: "johnrenzbandianon9@gmail.com",
   phone: "+63 966 798 7702",
-  bio: "Full-stack developer specializing in Next.js, React, TypeScript, and Laravel. I build clean, high-performance web applications and digital systems focused on usability, reliability, and business results.",
+  bio: "Full-stack developer specializing in Next.js, React, TypeScript, and Laravel. I build clean, high-performance web applications and digital systems focused on usability, reliability, and continuous improvement.",
   image: "/Image/grad-photo.jpg",
   resume: "/CV/John_Renz_Bandianon_CV.pdf",
   openToWork: true,

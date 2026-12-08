@@ -961,3 +961,29 @@ button,
     scroll-behavior: auto !important;
   }
 }
+
+/* ─────────────────────────────────────────────
+   Fullscreen certificate viewer — hide all app
+   chrome + underlying content while open.
+   (.certificate-viewer-open on <html> + <body>)
+   ───────────────────────────────────────────── */
+html.certificate-viewer-open,
+body.certificate-viewer-open {
+  overflow: hidden !important;
+}
+
+html.certificate-viewer-open
+  body
+  > *:not([data-certificate-viewer-root]):not(script):not(style):not(link):not(noscript):not(template) {
+  display: none !important;
+}
+
+html.certificate-viewer-open body > *:not([data-certificate-viewer-root]) {
+  /* keep hidden even if a child re-sets display */
+  visibility: hidden !important;
+}
+
+html.certificate-viewer-open body > *[data-certificate-viewer-root] {
+  display: flex !important;
+  visibility: visible !important;
+}

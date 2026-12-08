@@ -16,7 +16,7 @@ import { SiGlassdoor, SiInteractiondesignfoundation } from "react-icons/si";
 const SOCIALS = [
   {
     icon: <FaGoogle />,
-    url: "https://gdg.community.dev/u/m5ucyf/#/about",
+    url: "https://gdg.community.dev/gdg-manila/",
     label: "GDG",
     image: "/Image/profiles/gdg.png",
   },

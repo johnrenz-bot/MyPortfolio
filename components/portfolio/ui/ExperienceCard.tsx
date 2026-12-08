@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Calendar, Check, ChevronDown, ExternalLink, X } from "lucide-react";
+import { ArrowUpRight, Calendar, Check, ChevronDown, ExternalLink } from "lucide-react";
 import type { WorkExperience } from "@/types";
+import { CERTIFICATIONS } from "@/data/certifications";
+import CertificateViewer, { type CertificateViewerItem } from "./CertificateViewer";
 
 type ExperienceAccent = "amber" | "sky" | "emerald" | "violet";
 
@@ -34,10 +36,8 @@ export default function ExperienceCard({ exp, index, accent }: ExperienceCardPro
   const [highlightsExpanded, setHighlightsExpanded] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [hovering, setHovering] = useState(false);
-
-  const dialogRef = useRef<HTMLDialogElement | null>(null);
-  const triggerRef = useRef<HTMLButtonElement | null>(null);
-  const closeRef = useRef<HTMLButtonElement | null>(null);
+  const [certificateOpen, setCertificateOpen] = useState(false);
+  const [certificateIndex, setCertificateIndex] = useState(0);
 
   const activeAccent = accent ?? DEFAULT_ACCENTS[index % DEFAULT_ACCENTS.length];
   const hasCert = !!(exp.certificate && exp.certificate.trim().length > 0);
@@ -66,56 +66,43 @@ export default function ExperienceCard({ exp, index, accent }: ExperienceCardPro
     hovering ? 0 : -2
   }deg) scale(${hovering ? 1.04 : 1})`;
 
-  const escHandlerRef = useRef<((e: KeyboardEvent) => void) | null>(null);
+  const certificateImage = exp.certificate?.trim() ?? "";
+  const repoCertificateIndex = certificateImage
+    ? CERTIFICATIONS.findIndex((certificate) => certificate.image === certificateImage)
+    : -1;
 
-  const closeCertificate = () => {
-    const dialog = dialogRef.current;
-    if (dialog?.open) dialog.close();
-    if (escHandlerRef.current) {
-      document.removeEventListener("keydown", escHandlerRef.current);
-      escHandlerRef.current = null;
-    }
-    document.body.style.overflow = "";
-    triggerRef.current?.focus({ preventScroll: true });
-  };
+  const certificateItems: CertificateViewerItem[] = !hasCert
+    ? []
+    : repoCertificateIndex >= 0
+      ? CERTIFICATIONS.map((certificate) => ({
+          id: certificate.id,
+          title: certificate.title,
+          image: certificate.image,
+          alt: certificate.title,
+          issuer: certificate.issuer,
+          date: certificate.date,
+          description: certificate.description,
+          kicker: "Certificate",
+          downloadSrc: certificate.image,
+          href: certificate.href,
+        }))
+      : [
+          {
+            id: `${exp.company}-certificate`,
+            title: exp.certificateMeta?.caption ?? `${exp.company} certificate`,
+            image: certificateImage,
+            alt: `${exp.company} certificate`,
+            issuer: exp.company,
+            kicker: "Certificate",
+            downloadSrc: certificateImage,
+          },
+        ];
 
   const openCertificate = (e: React.MouseEvent<HTMLButtonElement>) => {
-    triggerRef.current = e.currentTarget;
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (typeof dialog.showModal === "function") {
-      if (!dialog.open) dialog.showModal();
-    } else {
-      // Fallback where native dialog is unsupported: treat as open attribute.
-      (dialog as unknown as { open: boolean }).open = true;
-    }
-    document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
-    const handler = (ev: KeyboardEvent) => {
-      if (ev.key === "Escape") closeCertificate();
-    };
-    escHandlerRef.current = handler;
-    document.addEventListener("keydown", handler);
+    e.stopPropagation();
+    setCertificateIndex(Math.max(0, repoCertificateIndex));
+    setCertificateOpen(true);
   };
-
-  const handleDialogClose = () => {
-    closeCertificate();
-  };
-
-  const handleDialogBackdropClick = (e: React.MouseEvent<HTMLDialogElement>) => {
-    if (e.target === dialogRef.current) closeCertificate();
-  };
-
-  // If unmounted while open, never leave scroll locked / listener behind.
-  useEffect(() => {
-    return () => {
-      if (escHandlerRef.current) {
-        document.removeEventListener("keydown", escHandlerRef.current);
-        escHandlerRef.current = null;
-      }
-      document.body.style.overflow = "";
-    };
-  }, []);
 
   const cardDelay = reduced ? 0 : index * 0.1;
 
@@ -347,49 +334,22 @@ export default function ExperienceCard({ exp, index, accent }: ExperienceCardPro
         ) : null}
       </div>
 
-      {/* Native dialog for full certificate — only possible when certificate exists */}
+      {/* Fullscreen certificate viewer */}
       {hasCert ? (
-        <dialog
-          ref={dialogRef}
-          onClose={handleDialogClose}
-          onClick={handleDialogBackdropClick}
-          aria-label={`${exp.company} certificate full view`}
-          className="m-auto max-h-[92vh] w-[min(92vw,880px)] rounded-2xl border border-line bg-surface p-0 text-ink shadow-lift backdrop:bg-black/75 backdrop:backdrop-blur-md"
-        >
-          <style>{`@keyframes certDialogZoom{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}dialog[open] .cert-dialog-panel{animation:certDialogZoom .28s cubic-bezier(.22,1,.36,1)}@media (prefers-reduced-motion: reduce){dialog[open] .cert-dialog-panel{animation:none}}`}</style>
-          <div className="cert-dialog-panel flex max-h-[92vh] flex-col p-4 sm:p-5">
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <p className="truncate text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-                {exp.company} — Certificate
-              </p>
-              <button
-                ref={closeRef}
-                type="button"
-                onClick={closeCertificate}
-                aria-label="Close certificate"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface-2 text-ink transition-colors hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-strong"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="relative h-[62vh] w-full overflow-hidden rounded-xl border border-line bg-surface-2">
-              <Image
-                src={exp.certificate as string}
-                alt={`${exp.company} certificate full view`}
-                fill
-                sizes="(max-width: 880px) 92vw, 880px"
-                className="object-contain"
-                priority
-              />
-            </div>
-            {exp.certificateMeta?.caption ? (
-              <p className="mt-3 text-center text-[12px] leading-relaxed text-muted">
-                {exp.certificateMeta.caption}
-              </p>
-            ) : null}
-          </div>
-        </dialog>
+        <CertificateViewer
+          open={certificateOpen}
+          items={certificateItems}
+          index={certificateIndex}
+          onClose={() => setCertificateOpen(false)}
+          onStep={(direction) =>
+            setCertificateIndex(
+              (current) =>
+                (current + direction + certificateItems.length) % certificateItems.length,
+            )
+          }
+          onSelectIndex={setCertificateIndex}
+        />
       ) : null}
-    </motion.article>
+      </motion.article>
   );
 }

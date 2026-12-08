@@ -34,7 +34,7 @@ const DETAILS = [
   {
     label: "Phone",
     value: HERO_DATA.phone,
-    href: `tel:${HERO_DATA.phone}`,
+    href: `tel:${HERO_DATA.phone.replace(/\s+/g, "")}`,
     icon: Phone,
     note: "Available during Philippine business hours.",
   },
@@ -67,7 +67,7 @@ export default function ContactPage() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-50" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
-            Available for work
+            Open to opportunities
           </span>
         }
       />

@@ -17,7 +17,7 @@ export default function ProfileStrip() {
     >
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2 id="home-profiles-heading" className="text-[14px] font-medium text-muted">
-          Find me online
+          Find Me Online
         </h2>
         <Link
           href="/network"

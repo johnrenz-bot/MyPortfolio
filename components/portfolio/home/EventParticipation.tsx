@@ -5,8 +5,8 @@ import { ArrowUpRight } from "lucide-react";
 const EVENTS = [
   {
     index: "01",
-    title: "GDG DevFest",
-    note: "DevFest Manila 2026",
+    title: "DevFest Manila 2026",
+    note: "GDG DevFest",
     role: "Participant · built and showcased GrooveyyPH at App Build",
     href: "/gdg",
     image: "/Image/GDG/DevFest%20Main%20Stage/me2.png",
@@ -14,8 +14,8 @@ const EVENTS = [
   },
   {
     index: "02",
-    title: "DEVCON Manila",
-    note: "Camp Run: Go Agentic",
+    title: "Camp Run: Go Agentic",
+    note: "DEVCON Manila",
     role: "Volunteer · technical and AV support",
     href: "/devcon",
     image: "/Image/Devcon/Camp%20Run/Devcon3.jpg",
@@ -35,7 +35,7 @@ export default function EventParticipation() {
           In the room
         </h2>
         <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-          Two communities · one habit
+          Two Communities. One Habit.
         </span>
       </div>
 
