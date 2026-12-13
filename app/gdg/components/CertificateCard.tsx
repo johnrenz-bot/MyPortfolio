@@ -33,7 +33,7 @@ export default function CertificateCard({
   priority?: boolean;
 }) {
   return (
-    <figure className={`reveal ${styles.certFigure} ${className}`}>
+    <figure className={`reveal-scale ${styles.certFigure} ${className}`}>
       <button
         type="button"
         onClick={() => onOpen(certificate.id)}

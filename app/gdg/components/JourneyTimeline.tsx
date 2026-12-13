@@ -1,30 +1,26 @@
 "use client";
 
-import Image from "next/image";
-import { ArrowUpRight, ZoomIn } from "lucide-react";
-import { JOURNEY, MEDIA, mediaIndex, type JourneyEntry } from "../data";
+import { ArrowUpRight } from "lucide-react";
+import { JOURNEY, type JourneyEntry } from "../data";
 import styles from "../gdg.module.css";
 
 /* ─────────────────────────────────────────────────────────────
    SECTION 05 — DEVELOPER COMMUNITY TIMELINE
-   Verified events only; related certificates per entry.
+   Verified events only. Certificate artwork stays with the
+   event sections; each entry links back to the event detail.
    ───────────────────────────────────────────────────────────── */
 
 export function TimelineEntry({
   entry,
   index,
-  onOpen,
 }: {
   entry: JourneyEntry;
   index: number;
-  onOpen: (id: string) => void;
 }) {
   const kindClass = entry.kind === "devfest" ? styles.devfest : styles.cloud;
-  const certificate = MEDIA[mediaIndex(entry.certificateId)];
-  const aspectRatio = entry.kind === "devfest" ? "2048 / 1448" : "3000 / 1688";
 
   return (
-    <li className={`reveal delay-${(index % 4) + 1} ${styles.journeyItem} ${kindClass}`}>
+    <li className={`reveal-left delay-${(index % 4) + 1} ${styles.journeyItem} ${kindClass}`}>
       {/* node */}
       <span className={styles.journeyNode} aria-hidden="true" />
 
@@ -49,47 +45,19 @@ export function TimelineEntry({
               {entry.hrefLabel}
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
-            <button
-              type="button"
-              onClick={() => onOpen(entry.certificateId)}
-              className={`group ${styles.journeyLink}`}
-            >
-              Related certificate
-              <ZoomIn className="h-3.5 w-3.5" />
-            </button>
           </div>
         </div>
-
-        {/* related certificate */}
-        {certificate ? (
-          <button
-            type="button"
-            onClick={() => onOpen(entry.certificateId)}
-            aria-label={`View related certificate: ${certificate.caption}`}
-            className={styles.journeyCert}
-          >
-            <span className="relative block w-full" style={{ aspectRatio }}>
-              <Image
-                src={certificate.src}
-                alt={certificate.alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 320px"
-                className="object-contain"
-              />
-            </span>
-          </button>
-        ) : null}
       </article>
     </li>
   );
 }
 
-export default function JourneyTimeline({ onOpen }: { onOpen: (id: string) => void }) {
+export default function JourneyTimeline() {
   return (
     <div className={styles.journey}>
       <ol className={styles.journeyList}>
         {JOURNEY.map((entry, index) => (
-          <TimelineEntry key={entry.id} entry={entry} index={index} onOpen={onOpen} />
+          <TimelineEntry key={entry.id} entry={entry} index={index} />
         ))}
       </ol>
     </div>

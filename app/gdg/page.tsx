@@ -24,6 +24,13 @@ import styles from "./gdg.module.css";
    2. Community · GDG Cloud Manila DevFest (Oct 10, 2026)
    ───────────────────────────────────────────────────────────── */
 
+const PAGE_LINKS = [
+  { index: "02", label: "DevFest Manila", href: "#devfest-manila" },
+  { index: "03", label: "Cloud DevFest", href: "#gdg-cloud-manila" },
+  { index: "04", label: "Certificates", href: "#certificate-collection" },
+  { index: "05", label: "Journey", href: "#journey" },
+];
+
 export default function GDGPage() {
   const [active, setActive] = useState<number | null>(null);
 
@@ -41,7 +48,7 @@ export default function GDGPage() {
   }, []);
 
   return (
-    <div id="gdg-top">
+    <div id="gdg-top" className={styles.page}>
       <RevealOnScroll />
 
       {/* ══ SECTION 01 — HERO ══ */}
@@ -67,34 +74,32 @@ export default function GDGPage() {
         <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="relative lg:col-span-6">
             {/* GDG community label */}
-            <div className="reveal mb-7 flex">
-              <span className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-3.5 py-1.5 shadow-card">
-                <span className="relative h-7 w-7 shrink-0">
-                  <Image
-                    src="/Image/Community/gdg-logo.png"
-                    alt="Google Developer Groups logo"
-                    fill
-                    sizes="28px"
-                    className="object-contain"
-                    priority
-                  />
-                </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                  GDG community
-                </span>
-                <span className="h-3 w-px bg-line" aria-hidden="true" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink">
-                  Developer journey
-                </span>
+            <div className={`reveal mb-7 flex flex-wrap items-center gap-3 ${styles.heroLabel}`}>
+              <span className={styles.heroLogo}>
+                <Image
+                  src="/Image/Community/gdg-logo.png"
+                  alt="Google Developer Groups logo"
+                  fill
+                  sizes="28px"
+                  className="object-contain"
+                  priority
+                />
+              </span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                GDG community
+              </span>
+              <span className={styles.heroLabelDivider} aria-hidden="true" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink">
+                Developer journey
               </span>
             </div>
 
-            <h1 className="reveal delay-1 heading-display text-[clamp(2.6rem,7.5vw,4.9rem)] text-ink">
-              Building Connections.
-              <br />
-              Exploring Technology.
-              <br />
-              <span className="text-muted">Growing Together.</span>
+            <h1 className={`heading-display text-[clamp(2.6rem,7.5vw,4.9rem)] text-ink ${styles.heroHeading}`}>
+              <span className={styles.heroLine}>Building Connections.</span>
+              <span className={styles.heroLine}>Exploring Technology.</span>
+              <span className={styles.heroLine}>
+                <span className={styles.heroGradient}>Growing Together.</span>
+              </span>
             </h1>
 
             <p className="reveal delay-2 mt-6 max-w-xl text-[15px] leading-[1.85] text-muted sm:text-base">
@@ -121,11 +126,11 @@ export default function GDGPage() {
             </div>
 
             <div className="reveal delay-4 mt-9 flex flex-wrap items-center gap-3">
-              <a href="#devfest-manila" className="btn-primary no-underline">
+              <a href="#devfest-manila" className={`${styles.heroBtnPrimary} no-underline`}>
                 DevFest Manila 2026
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
-              <a href="#gdg-cloud-manila" className="btn-ghost no-underline">
+              <a href="#gdg-cloud-manila" className={`${styles.heroBtnGhost} no-underline`}>
                 GDG Cloud Manila DevFest
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
@@ -133,7 +138,9 @@ export default function GDGPage() {
           </div>
 
           {/* animated community / network graphic */}
-          <div className="reveal delay-2 flex flex-col justify-center lg:col-span-6">
+          <div
+            className={`reveal delay-2 flex flex-col justify-center lg:col-span-6 ${styles.networkStage}`}
+          >
             <NetworkVisual />
             <p className="mx-auto mt-3 max-w-sm text-center font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
               People. Ideas. Shared learning. Connected community.
@@ -141,6 +148,15 @@ export default function GDGPage() {
           </div>
         </div>
       </section>
+
+      <nav className={styles.anchorNav} aria-label="On this page">
+        {PAGE_LINKS.map((link) => (
+          <a key={link.href} href={link.href} className={styles.anchorLink}>
+            <span className={styles.anchorIndex}>{link.index}</span>
+            {link.label}
+          </a>
+        ))}
+      </nav>
 
       {/* ══ SECTION 02 — FEATURED EVENT: DEVFEST MANILA 2026 ══ */}
       <section id="devfest-manila" className="border-t border-line py-16 sm:py-24">
@@ -164,15 +180,15 @@ export default function GDGPage() {
         <CloudFeature onOpen={openPhoto} />
       </section>
 
-      {/* ══ SECTION 04 — CERTIFICATE COLLECTION ══ */}
+      {/* ══ SECTION 04 — CERTIFICATE INDEX ══ */}
       <section id="certificate-collection" className="border-t border-line py-16 sm:py-24">
         <SectionMarker
           index="04"
-          label="Certificate collection"
-          title="My certificates"
-          description="Both certificates in one place. Preview, enlarge, and move between certificates and event photography."
+          label="Certificate index"
+          title="Credentials, indexed."
+          description="Both certificates stay with their event stories. This index keeps the details together without repeating the artwork."
         />
-        <CertificateGallery onOpen={openPhoto} />
+        <CertificateGallery />
       </section>
 
       {/* ══ SECTION 05 — DEVELOPER COMMUNITY TIMELINE ══ */}
@@ -183,7 +199,7 @@ export default function GDGPage() {
           title="Developer community timeline."
           description="Verified events from my certificates and repository records. Dates, names, and details only where they're confirmed."
         />
-        <JourneyTimeline onOpen={openPhoto} />
+        <JourneyTimeline />
       </section>
 
       {/* ══ SECTION 06 — CLOSING ══ */}
@@ -198,7 +214,8 @@ export default function GDGPage() {
           </div>
 
           <h2 className="reveal delay-1 heading-display text-[clamp(2.2rem,6vw,4.2rem)] text-ink">
-            Technology Is Better When We Grow Together.
+            Technology Is Better When We{" "}
+            <span className={styles.closingGradient}>Grow Together.</span>
           </h2>
 
           <p className="reveal delay-2 mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">

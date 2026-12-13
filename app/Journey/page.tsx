@@ -9,7 +9,7 @@ import Tag from "@/components/portfolio/ui/Tag";
 export const metadata: Metadata = {
   title: "Journey",
   description:
-    "The chapters behind John Renz Bandianon's practice — from BSIT coursework and capstone development to internships, hackathons and community events.",
+    "The chapters behind John Renz Bandianon's practice — from BSIT coursework and capstone development to internships, hackathons, DEVCON Manila volunteering and Google Developer Groups events.",
   alternates: { canonical: "/Journey" },
 };
 
@@ -21,12 +21,12 @@ export default function JourneyPage() {
         eyebrow="Journey"
         title={
           <>
-            Eleven chapters,{" "}
+            Fourteen chapters,{" "}
             <br />
             <span className="text-muted">in the order they happened.</span>
           </>
         }
-        description="School, internships, events I volunteered at, and the builds that finally had real users on them. An honest record of how the practice formed — including the parts that took longer than expected."
+        description="School, internships, DEVCON Manila volunteer rooms, Google Developer Groups sessions, and the builds that finally had real users on them. An honest record of how the practice formed — including the parts that took longer than expected."
         meta={
           <span className="text-[14px] uppercase tracking-[0.16em] text-subtle">
             2022 — Now
@@ -162,14 +162,21 @@ export default function JourneyPage() {
               The story is still being written.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              Photos from the events, exhibits and late nights are collected in the
-              gallery. For the professional record, the experience page has the details.
+              Photos from the events, exhibits, DevFest stages and late nights are collected in
+              the gallery. For the community record, the GDG and DEVCON pages keep the event
+              details.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link href="/Gallery" className="btn-primary">
               Open gallery
               <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link href="/gdg" className="btn-ghost">
+              GDG
+            </Link>
+            <Link href="/devcon" className="btn-ghost">
+              DEVCON
             </Link>
             <Link href="/experience" className="btn-ghost">
               Experience

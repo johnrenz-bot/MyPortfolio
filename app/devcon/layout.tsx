@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "DEVCON — My Developer Community Journey",
+  title: "DEVCON — Community & Volunteer Portfolio",
   description:
-    "My DEVCON Manila community experiences: volunteering at Camp Run, CORE-AI, and MUG Manila; event photography; verified recognition; and a community timeline.",
+    "My DEVCON Manila journey: volunteering as a Lead Learner at Hour of AI Philippines 2026, supporting Camp Run and CORE-AI, attending MUG Manila, and the Code.org certificate behind it.",
   alternates: { canonical: "/devcon" },
 };
 

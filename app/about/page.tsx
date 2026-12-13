@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, GraduationCap, Mail, MapPin, Phone, ScrollText, ShieldCheck } from "lucide-react";
 import { HERO_DATA } from "@/data/hero";
-import { EDUCATION } from "@/data/education";
 import { CERTIFICATIONS } from "@/data/certifications";
 import PageHeader from "@/components/portfolio/ui/PageHeader";
 import SectionHeading from "@/components/portfolio/ui/SectionHeading";
@@ -12,7 +11,7 @@ import PhotoStack from "@/components/portfolio/ui/PhotoStack";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "John Renz Bandianon is a full-stack developer and UI/UX designer from Bulacan, Philippines, focused on usable, reliable web products.",
+    "John Renz Bandianon is a website and software developer from Bulacan, Philippines, building responsive web applications and systems across frontend, backend, APIs, and databases.",
   alternates: { canonical: "/about" },
 };
 
@@ -21,42 +20,45 @@ const PERSONAL_PHOTOS = [
   { src: "/Image/Journey/ME.jpg", alt: "John Renz Bandianon personal portrait" },
 ];
 
+const PROFESSIONAL_IDENTITY =
+  "Website Developer · Software Developer · BSIT Graduate";
+
 const FOCUS = [
   {
     index: "01",
-    title: "Full-stack engineering",
-    body: "Next.js, React, TypeScript and Laravel. I care about structure, performance and code that another developer can pick up without a translation layer.",
+    title: "Website & application development",
+    body: "Responsive frontends with Next.js, React, TypeScript and Tailwind, backed by Laravel/PHP, Supabase and PostgreSQL. I build the path from interface to API to data.",
     tags: ["Next.js", "React", "Laravel", "Supabase"],
   },
   {
     index: "02",
-    title: "Product & UI/UX",
-    body: "Research, wireframes, prototypes and design systems in Figma. The goal is never decoration — it is clarity, rhythm and a flow that feels obvious.",
-    tags: ["Figma", "Design systems", "Prototyping"],
+    title: "Systems & application logic",
+    body: "Requirements, data models, authentication, role-based access and workflows. I care about how the pieces behave together, not just how a screen looks.",
+    tags: ["System development", "REST APIs", "PostgreSQL", "RBAC"],
   },
   {
     index: "03",
-    title: "Quality & reliability",
-    body: "Manual testing, test cases and defect tracking. I would rather find the broken edge case before a user does, and document it so it stays fixed.",
-    tags: ["QA", "Testing", "Documentation"],
+    title: "Usability & quality",
+    body: "UI/UX and manual QA as supporting strengths: clear flows, test cases, defect tracking and fixes verified before release.",
+    tags: ["UI/UX", "QA testing", "Documentation"],
   },
 ];
 
 const PRINCIPLES = [
   {
     index: "01",
-    title: "Clarity before cleverness",
-    body: "The best interface is the one a first-time visitor understands without a tooltip. I remove friction before adding personality.",
+    title: "Requirements before code",
+    body: "Understand the actual flow, constraints and users first. A simple system that matches the requirement beats a clever one that does not.",
   },
   {
     index: "02",
-    title: "Systems, not screens",
-    body: "Type scales, spacing tokens, reusable components — consistency is a product feature, not a finishing step.",
+    title: "Build the whole path",
+    body: "Interface, application logic, API, database. I would rather follow a feature end to end than leave the hard part behind a mock.",
   },
   {
     index: "03",
-    title: "Build, then verify",
-    body: "I test against real content and real edge cases. Shipping is the start of the quality conversation, not the end.",
+    title: "Verify, then improve",
+    body: "Test against real content and edge cases. Shipping is the start of the quality conversation, not the end.",
   },
 ];
 
@@ -67,7 +69,7 @@ export default function AboutPage() {
         index="03"
         eyebrow="About"
         title="About"
-        description="I'm a full-stack developer and UI/UX designer based in Bulacan. I work at the point where visual systems meet production code — shaping the experience and then building it properly."
+        description="I'm a website and software developer based in Bulacan, with hands-on experience across frontend development, backend logic, APIs and databases. I like turning requirements into working systems that are clear to use and maintainable to grow."
         actions={
           <>
             <Link href="/work" className="btn-primary">
@@ -89,7 +91,7 @@ export default function AboutPage() {
             Personal photos — click to shuffle
           </p>
           <div className="mt-4 rounded-xl border border-line bg-surface p-4">
-            <p className="text-[14px] font-semibold text-ink">{HERO_DATA.subtitle}</p>
+            <p className="text-[14px] font-semibold text-ink">{PROFESSIONAL_IDENTITY}</p>
             <p className="mt-1 inline-flex items-center gap-1 text-[14px] text-muted">
               <MapPin className="h-3.5 w-3.5" />
               {HERO_DATA.location}
@@ -101,20 +103,19 @@ export default function AboutPage() {
           <div>
             <p className="text-[14px] font-medium text-muted">Profile</p>
             <p className="mt-5 text-[16px] font-medium leading-[1.75] text-ink">
-              Full-stack developer with practical experience in frontend architecture,
-              backend systems, UI/UX engineering and software quality assurance.
+              Website and software developer with practical experience in full-stack web
+              development, system development and software quality assurance.
             </p>
             <div className="mt-6 space-y-4 text-[16px] leading-[1.75] text-muted">
               <p>
                 I graduated with a Bachelor of Science in Information Technology from
-                STI College, and built hands-on experience across full-stack web
-                applications, UI/UX systems design and collaborative engineering
-                workflows.
+                STI College, and built hands-on experience across responsive websites,
+                web-based systems, APIs and databases.
               </p>
               <p>
-                My internships span corporate operations, apparel e-commerce and mobile
-                application QA — which means I&apos;ve seen how a product behaves from
-                the design file all the way to the support queue.
+                My internships and projects span corporate operations, apparel e-commerce
+                and mobile application QA. That range taught me how software behaves from
+                the first requirement through deployment, support and the fixes that follow.
               </p>
             </div>
           </div>
@@ -144,7 +145,7 @@ export default function AboutPage() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {["Next.js", "React", "TypeScript", "Tailwind CSS", "Laravel", "Figma", "QA"].map((item) => (
+            {["Next.js", "React", "TypeScript", "Laravel", "Supabase", "PostgreSQL", "REST APIs", "Figma"].map((item) => (
               <Tag key={item}>{item}</Tag>
             ))}
           </div>
@@ -156,55 +157,60 @@ export default function AboutPage() {
           index="03.1"
           label="Education"
           title="The academic foundation."
-          description="A BSIT degree from STI College San Jose del Monte, Bulacan (August 2022 – July 2026), supported by verified certificates, course completion, professional learning, and community activities."
+          description="BSIT graduate from STI College San Jose del Monte, Bulacan (2022–2026), with a background in software development, databases, and application design."
         />
-        <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
-          <article className="surface-card p-6 sm:p-8 flex flex-col">
+        <div className="mt-8 grid grid-cols-1 items-start gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+          <article className="surface-card h-fit p-5 sm:p-6">
             <div className="flex items-start justify-between gap-4">
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-surface-2 text-ink">
-                <GraduationCap className="h-5 w-5" strokeWidth={1.75} />
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface-2 text-ink">
+                <GraduationCap className="h-4 w-4" strokeWidth={1.75} />
               </span>
-              <span className="text-[14px] tabular-nums text-subtle">01</span>
+              <span className="text-[13px] tabular-nums text-subtle">01</span>
             </div>
-            <p className="mt-6 text-[14px] font-semibold uppercase tracking-[0.13em] text-muted">
-              {EDUCATION[0].period}
-            </p>
-            <h3 className="mt-3 font-display text-2xl font-extrabold leading-tight tracking-[-0.03em] text-ink sm:text-3xl">
-              {EDUCATION[0].degree}
+
+            <h3 className="mt-5 font-display text-xl font-extrabold leading-tight tracking-[-0.03em] text-ink sm:text-2xl">
+              Bachelor of Science in Information Technology
             </h3>
-            <p className="mt-1.5 text-[13px] font-semibold text-ink">{EDUCATION[0].school}</p>
-            <p className="mt-5 text-[14px] leading-relaxed text-muted">{EDUCATION[0].description}</p>
-            <div className="mt-6 flex flex-wrap gap-1.5 border-t border-line pt-5">
+            <p className="mt-1.5 text-[13px] font-medium text-ink">
+              STI College San Jose del Monte, Bulacan
+            </p>
+            <p className="mt-1 text-[13px] text-muted">Graduated: July 2026</p>
+
+            <p className="mt-4 text-[14px] leading-relaxed text-muted">
+              Studied software development, database management, systems analysis, and
+              application development. Gained practical experience through academic projects,
+              capstone development, and internships.
+            </p>
+
+            <div className="mt-5 flex flex-wrap gap-1.5">
               {[
-                "Software development",
-                "Systems analysis",
-                "Databases",
-                "UI/UX practice",
-                "Application design",
+                "Web Development",
+                "Database Management",
+                "Systems Analysis",
+                "Software Development",
               ].map((item) => (
                 <Tag key={item}>{item}</Tag>
               ))}
             </div>
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-line bg-surface p-5">
-                <p className="eyebrow">Graduated</p>
-                <p className="mt-3 font-display text-2xl font-extrabold tracking-[-0.03em] text-ink">2026</p>
-                <p className="mt-1 text-[12px] text-muted">BSIT · STI College</p>
+
+            <dl className="mt-5 flex flex-wrap items-start gap-x-10 gap-y-4 border-t border-line pt-4">
+              <div>
+                <dt className="text-[12px] text-muted">Graduated</dt>
+                <dd className="mt-1 text-[15px] font-semibold text-ink">2026</dd>
+                <p className="mt-0.5 text-[12px] text-muted">BSIT · STI College</p>
               </div>
-              <div className="rounded-xl border border-line bg-surface p-5">
-                <p className="eyebrow">Credentials</p>
-                <p className="mt-3 font-display text-2xl font-extrabold tracking-[-0.03em] text-ink">
-                  {CERTIFICATIONS.length}
-                </p>
-                <p className="mt-1 text-[12px] text-muted">Training &amp; certifications</p>
+              <div>
+                <dt className="text-[12px] text-muted">Credentials</dt>
+                <dd className="mt-1 text-[15px] font-semibold text-ink">{CERTIFICATIONS.length}</dd>
+                <p className="mt-0.5 text-[12px] text-muted">Certifications &amp; training</p>
               </div>
-            </div>
+            </dl>
           </article>
 
           <div className="flex flex-col">
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">Training &amp; credentials</p>
             <p className="mt-2 text-[14px] leading-relaxed text-muted">
-              Programs that added practical, job-ready skills alongside the degree.
+              Courses and programs I completed alongside the degree.
             </p>
             <ol className="mt-4 divide-y divide-line rounded-xl border border-line bg-surface">
               {CERTIFICATIONS.map((certificate, index) => (
@@ -227,7 +233,7 @@ export default function AboutPage() {
               href="/work"
               className="group mt-5 inline-flex items-center gap-2 text-[14px] font-bold uppercase tracking-[0.14em] text-ink"
             >
-              View certificate archive
+              See all certificates
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
           </div>
@@ -238,8 +244,8 @@ export default function AboutPage() {
         <SectionHeading
           index="03.2"
           label="Focus"
-          title="What I actually do"
-          description="Three overlapping practices."
+          title="What I actually build"
+          description="Three overlapping parts of the work."
         />
         <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-3">
           {FOCUS.map((item) => (

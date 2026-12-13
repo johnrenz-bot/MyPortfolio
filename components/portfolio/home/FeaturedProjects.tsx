@@ -207,7 +207,7 @@ export default function FeaturedProjects() {
           </h2>
           <p className={styles.sectionDescription}>
             A selection of real applications and interface work — full-stack platforms, AI,
-            client systems, and product design.
+            client systems, and responsive web applications.
           </p>
         </div>
         <Link href="/work" className={styles.allWorkLink}>

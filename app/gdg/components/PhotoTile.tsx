@@ -25,12 +25,12 @@ export default function PhotoTile({
   const number = mediaIndex(photo.id);
 
   return (
-    <figure className={`reveal ${className}`}>
+    <figure className={`reveal-scale ${className}`}>
       <button
         type="button"
         onClick={() => onOpen(photo.id)}
         aria-label={`Open image: ${photo.caption}`}
-        className={`group relative block w-full overflow-hidden border border-line bg-surface text-left transition-[border-color,transform] duration-500 hover:border-line-strong focus-visible:border-ink ${styles.frame} ${styles.grainFrame}`}
+        className={`group relative block w-full overflow-hidden text-left ${styles.frame} ${styles.grainFrame} ${styles.photoFrame}`}
       >
         <span className={`relative block w-full ${ratio}`}>
           <Image

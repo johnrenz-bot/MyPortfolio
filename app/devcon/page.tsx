@@ -3,15 +3,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Quote,
+} from "lucide-react";
 import VisitorCounter from "../components/ui/VisitorCounter";
 import RevealOnScroll from "../components/shared/RevealOnScroll";
 import SectionMarker from "./components/SectionMarker";
-import HeroBackdrop from "./components/HeroBackdrop";
-import ExperienceFeature from "./components/ExperienceFeature";
+import Hero from "./components/Hero";
+import FeaturedExperience from "./components/FeaturedExperience";
+import HourOfAiDocumentation from "./components/HourOfAiDocumentation";
 import EventGallery from "./components/EventGallery";
-import DevconCertificate from "./components/DevconCertificate";
-import CommunityTimeline from "./components/CommunityTimeline";
+import Credentials from "./components/Credentials";
+import JourneyGlance from "./components/JourneyGlance";
+import ExperienceFeature from "./components/ExperienceFeature";
+import UpcomingActivities from "./components/UpcomingActivities";
 import Lightbox from "./components/Lightbox";
 import {
   EVENTS,
@@ -25,12 +32,25 @@ import styles from "./devcon.module.css";
 
 /* ─────────────────────────────────────────────
    DEVCON — MY DEVCON JOURNEY
-   Developer community experiences · events ·
-   gallery · verified recognition · timeline
-
-   DEVCON Manila + connected developer community
-   events. (GDG lives separately on /gdg.)
+   A community and volunteer portfolio for
+   DEVCON Manila, centred on Hour of AI
+   Philippines 2026 and verified community work.
    ───────────────────────────────────────────── */
+
+const PAGE_LINKS = [
+  { index: "02", label: "Journey", href: "#about" },
+  { index: "03", label: "Hour of AI", href: "#featured" },
+  { index: "04", label: "Documentation", href: "#documentation" },
+  { index: "05", label: "Credentials", href: "#credentials" },
+  { index: "06", label: "Experiences", href: "#experiences" },
+  { index: "07", label: "Upcoming", href: "#upcoming" },
+];
+
+const ABOUT_PHOTOS = [
+  { photo: CAMP_RUN_PHOTOS[1], className: styles.mosaicHero },
+  { photo: CORE_AI_PHOTOS[1], className: styles.mosaicSide },
+  { photo: MUG_PHOTOS[1], className: styles.mosaicSide },
+];
 
 export default function DevconPage() {
   const [active, setActive] = useState<number | null>(null);
@@ -53,172 +73,146 @@ export default function DevconPage() {
       <RevealOnScroll />
 
       {/* ══ SECTION 01 — HERO ══ */}
-      <section className={styles.hero}>
-        <HeroBackdrop />
+      <Hero />
 
-        <div className={styles.heroInner}>
-          <div className="reveal">
-            <div className={styles.communityBadge}>
-              <span className="relative h-6 w-6 shrink-0">
-                <Image
-                  src="/Image/Community/devcon17-logo.png"
-                  alt="DEVCON17 logo"
-                  fill
-                  sizes="24px"
-                  className="object-contain"
-                  priority
-                />
-              </span>
-              <span className={styles.communityBadgeText}>DEVCON identity</span>
-              <span className={styles.badgeDivider} aria-hidden="true" />
-              <span className={styles.communityBadgeTag}>
-                <span className={styles.pulseDot} aria-hidden="true" />
-                Community involvement
-              </span>
-            </div>
-          </div>
+      <nav className={styles.anchorNav} aria-label="On this page">
+        {PAGE_LINKS.map((link) => (
+          <a key={link.href} href={link.href} className={styles.anchorLink}>
+            <span className={styles.anchorIndex}>{link.index}</span>
+            {link.label}
+          </a>
+        ))}
+      </nav>
 
-          <h1 className={`reveal delay-1 ${styles.heroTitle}`}>
-            Connected by Technology.
-            <br />
-            <span className={styles.heroTitleAccent}>Driven by Community.</span>
-          </h1>
-
-          <p className={`reveal delay-2 ${styles.heroDescription}`}>
-            Exploring technology, connecting with fellow innovators, and growing through
-            meaningful experiences in the developer community.
-          </p>
-
-          <div className={`reveal delay-3 ${styles.heroActions}`}>
-            <a href="#experiences" className={styles.btnPrimary}>
-              Featured experiences
-              <ArrowRight className="h-3.5 w-3.5" />
-            </a>
-            <a href="#gallery" className={styles.btnGhost}>
-              Visual journal
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-          </div>
-
-          {/* community involvement indicator */}
-          <div className={`reveal delay-4 ${styles.heroStats}`}>
-            {[
-              { n: `${EVENTS.length}`, label: "Events documented" },
-              { n: "2", label: "Volunteer roles" },
-              { n: `${MEDIA.length}`, label: "Photographs + certificate" },
-              { n: "1", label: "Verified recognition" },
-            ].map((s) => (
-              <div key={s.label} className={styles.heroStat}>
-                <span className={styles.heroStatNumber}>{s.n}</span>
-                <span className={styles.heroStatLabel}>{s.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* visual transition */}
-        <div className={styles.heroTransition} aria-hidden="true">
-          <span className={styles.transitionLine} />
-        </div>
-      </section>
-
-      {/* ══ SECTION 02 — ABOUT MY DEVCON EXPERIENCE ══ */}
-      <section id="about-experience" className={styles.section}>
+      {/* ══ SECTION 02 — ABOUT MY DEVCON JOURNEY ══ */}
+      <section id="about" className={styles.section}>
         <SectionMarker
           index="02"
-          label="About my experience"
-          title="Learning in the room with everyone else."
-          description="A short, honest look at how I've been showing up in the DEVCON Manila community."
+          label="About my DEVCON journey"
+          title="Community is where learning becomes shared."
+          description="A short, honest look at how I have been showing up with DEVCON Manila."
         />
 
-        <div className={styles.story}>
-          {/* image composition */}
-          <div className={`reveal ${styles.storyImages}`}>
-            <button
-              type="button"
-              onClick={() => openMedia(CAMP_RUN_PHOTOS[1].id)}
-              aria-label={`Enlarge photograph: ${CAMP_RUN_PHOTOS[1].caption}`}
-              className={styles.storyImageWideButton}
-            >
-              <span className="relative block w-full h-full">
-                <Image
-                  src={CAMP_RUN_PHOTOS[1].src}
-                  alt={CAMP_RUN_PHOTOS[1].alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, 55vw"
-                  className="object-cover"
-                />
-              </span>
-            </button>
+        <div className={styles.aboutGrid}>
+          <div className={`reveal ${styles.aboutCopy}`}>
+            <p className={styles.aboutLead}>
+              My involvement with DEVCON is an opportunity to connect with the technology
+              community, learn from fellow developers and innovators, and contribute to
+              initiatives that make technology more accessible.
+            </p>
+            <p>
+              Through community activities and volunteer experiences, I continue to develop my
+              technical knowledge while sharing what I learn with others.
+            </p>
+            <p>
+              That has meant showing up in different ways: supporting the technical and AV side
+              of Camp Run, volunteering at the CORE-AI workshop at Letran, joining the MongoDB
+              User Group Manila meetup as a participant, and serving as a Volunteer Lead
+              Learner for Hour of AI Philippines 2026.
+            </p>
 
-            <button
-              type="button"
-              onClick={() => openMedia(CORE_AI_PHOTOS[1].id)}
-              aria-label={`Enlarge photograph: ${CORE_AI_PHOTOS[1].caption}`}
-              className={styles.storyImageButton}
-            >
-              <span className="relative block w-full h-full">
-                <Image
-                  src={CORE_AI_PHOTOS[1].src}
-                  alt={CORE_AI_PHOTOS[1].alt}
-                  fill
-                  sizes="(max-width: 640px) 50vw, 25vw"
-                  className="object-cover"
-                />
-              </span>
-            </button>
+            <blockquote className={styles.pullQuote}>
+              <Quote className={styles.pullQuoteIcon} aria-hidden="true" />
+              <p>
+                What pulls me back isn&apos;t just the technology. It&apos;s the room full of
+                people figuring things out together — and how quickly you learn when everyone
+                around you is building at the same time.
+              </p>
+            </blockquote>
 
-            <button
-              type="button"
-              onClick={() => openMedia(MUG_PHOTOS[1].id)}
-              aria-label={`Enlarge photograph: ${MUG_PHOTOS[1].caption}`}
-              className={`${styles.storyImageButton} ${styles.storyImageOffset}`}
-            >
-              <span className="relative block w-full h-full">
-                <Image
-                  src={MUG_PHOTOS[1].src}
-                  alt={MUG_PHOTOS[1].alt}
-                  fill
-                  sizes="(max-width: 640px) 50vw, 25vw"
-                  className="object-cover"
-                />
-              </span>
-            </button>
+            <p className={styles.aboutNote}>
+              Written plainly. Only verified community experiences are listed.
+            </p>
           </div>
 
-          {/* editorial text */}
-          <div className={`reveal delay-1 ${styles.storyText}`}>
-            <p className={styles.storyLead}>
-              I&apos;m a junior developer who keeps showing up in spaces where people learn,
-              build, and share what they&apos;re working on.
-            </p>
-            <p>
-              With DEVCON Manila, my involvement so far has been on the volunteer side. At
-              Camp Run, I helped keep an overnight agentic-AI workshop and mini hackathon
-              running smoothly — slide QA, internet and AV readiness, demo setup, and testing
-              before the room found the issues. At CORE-AI, I volunteered as technical support
-              for a hands-on AI workshop at Letran. And at community meetups, I show up to
-              learn.
-            </p>
-            <p>
-              What pulls me back isn&apos;t just the technology. It&apos;s the room full of
-              people figuring things out together, and how quickly you learn when everyone
-              around you is building at the same time.
-            </p>
-            <p className={styles.storyNote}>
-              These are my verified community experiences — written plainly, without exaggeration.
+          <div className={`reveal delay-1 ${styles.aboutMedia}`}>
+            {ABOUT_PHOTOS.map(({ photo, className }) => (
+              <figure key={photo.id} className={`${styles.mosaicItem} ${className}`}>
+                <button
+                  type="button"
+                  onClick={() => openMedia(photo.id)}
+                  className={styles.mosaicButton}
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 900px) 46vw, 30vw"
+                    className="object-cover"
+                  />
+                  <span className={styles.mosaicCaption}>
+                    <span className={styles.mosaicCaptionTitle}>{photo.caption}</span>
+                    <span className={styles.mosaicCaptionNote}>
+                      {photo.note ?? photo.group}
+                    </span>
+                  </span>
+                </button>
+              </figure>
+            ))}
+            <p className={styles.mosaicNote}>
+              Photographs from other DEVCON Manila community activities.
             </p>
           </div>
         </div>
+
+        <JourneyGlance />
       </section>
 
-      {/* ══ SECTION 03 — FEATURED ACTIVITIES & EXPERIENCES ══ */}
-      <section id="experiences" className={styles.section}>
+      {/* ══ SECTION 03 — FEATURED EXPERIENCE ══ */}
+      <section id="featured" className={styles.section}>
         <SectionMarker
           index="03"
-          label="Featured activities & experiences"
-          title="Things I showed up for."
-          description="Real events, honest roles, and what happened. Everything here comes from verified existing project records."
+          label="Featured experience"
+          title="Hour of AI Philippines 2026"
+          description="The Road to 10,000 — a hands-on AI learning session with young learners in Marilao, Bulacan."
+        />
+
+        <FeaturedExperience onOpen={openMedia} />
+      </section>
+
+      {/* ══ SECTION 04 — EVENT DOCUMENTATION ══ */}
+      <section id="documentation" className={styles.section}>
+        <SectionMarker
+          index="04"
+          label="Event documentation"
+          title="A record in progress."
+          description="The Code.org certificate is available today. Official Hour of AI photographs will be added once DEVCON publishes them — no stock images, no stand-ins."
+        />
+
+        <HourOfAiDocumentation onOpen={openMedia} />
+
+        <div className={styles.subsectionHeader}>
+          <div>
+            <p className={styles.subsectionKicker}>Community journal</p>
+            <h3 className={styles.subsectionTitle}>
+              Verified photographs from other DEVCON activities
+            </h3>
+          </div>
+          <p className={styles.subsectionNote}>Camp Run · CORE-AI · MUG Manila</p>
+        </div>
+
+        <EventGallery onOpen={openMedia} />
+      </section>
+
+      {/* ══ SECTION 05 — CERTIFICATES & RECOGNITION ══ */}
+      <section id="credentials" className={styles.section}>
+        <SectionMarker
+          index="05"
+          label="Certificates & recognition"
+          title="Credentials, kept in context."
+          description="Official completion certificates shown with their actual issuers — separate from volunteer participation."
+        />
+
+        <Credentials onOpen={openMedia} />
+      </section>
+
+      {/* ══ SECTION 06 — MORE DEVCON EXPERIENCES ══ */}
+      <section id="experiences" className={styles.section}>
+        <SectionMarker
+          index="06"
+          label="More DEVCON experiences"
+          title="Other rooms, same community."
+          description="Different spaces, shared curiosity. Every community experience creates another opportunity to learn, collaborate, and make technology more accessible."
         />
 
         <div className={styles.experienceList}>
@@ -227,105 +221,94 @@ export default function DevconPage() {
               <ExperienceFeature
                 event={event}
                 number={String(i + 1).padStart(2, "0")}
+                delay={(i % 8) + 1}
                 reversed={i % 2 === 1}
                 onOpen={openMedia}
               />
             </div>
           ))}
         </div>
+
+        {/* Reusable future-event slot: add confirmed activities to EVENTS. */}
+        <div className={`reveal-left delay-5 ${styles.roomFuture}`}>
+          <p className={styles.roomFutureKicker}>Next room</p>
+          <h3 className={styles.roomFutureTitle}>
+            This space is ready for the next community experience.
+          </h3>
+          <p className={styles.roomFutureText}>
+            Future DEVCON activities, workshops, and volunteer experiences will be added here
+            as they are confirmed. No unverified events are listed.
+          </p>
+        </div>
       </section>
 
-      {/* ══ SECTION 04 — EVENT & ACTIVITY GALLERY ══ */}
-      <section id="gallery" className={styles.section}>
+      {/* ══ SECTION 07 — UPCOMING COMMUNITY ACTIVITIES ══ */}
+      <section id="upcoming" className={styles.section}>
         <SectionMarker
-          index="04"
-          label="Event & activity gallery"
-          title="A visual journal."
-          description="Real DEVCON photographs across Camp Run, CORE-AI, and MUG Manila. Mixed proportions, captions, full-screen viewing."
+          index="07"
+          label="Upcoming community activities"
+          title="The next room is still being scheduled."
+          description="No future DEVCON activity is confirmed yet. When one is, it will be documented here with the same care."
         />
-        <EventGallery onOpen={openMedia} />
+
+        <UpcomingActivities onOpen={openMedia} />
       </section>
 
-      {/* ══ SECTION 05 — ACHIEVEMENTS & RECOGNITION ══ */}
-      <section id="achievements" className={styles.section}>
-        <SectionMarker
-          index="05"
-          label="Achievements & recognition"
-          title="Verified recognition."
-          description="Only verified achievements from existing records. Ordinary attendance isn't listed as an award."
-        />
-        <DevconCertificate onOpen={openMedia} />
-      </section>
-
-      {/* ══ SECTION 06 — COMMUNITY TIMELINE ══ */}
-      <section id="journey" className={styles.section}>
-        <SectionMarker
-          index="06"
-          label="My community timeline"
-          title="The journey, in order."
-          description="Verified events from my DEVCON experiences, chronological. Dates, roles, and details only where they're confirmed."
-        />
-        <CommunityTimeline onOpen={openMedia} />
-      </section>
-
-      {/* ══ SECTION 07 — CLOSING ══ */}
+      {/* ══ SECTION 08 — CLOSING ══ */}
       <section id="closing" className={styles.closing}>
-        <div className={styles.closingInner}>
-          <p className={styles.closingKicker}>07 / Closing</p>
-          <h2 className={styles.closingTitle}>Keep Learning. Keep Building. Keep Connecting.</h2>
+        <div className={`reveal ${styles.closingPanel}`}>
+          <p className={styles.closingKicker}>08 / Closing</p>
+          <h2 className={styles.closingTitle}>
+            Learning Never Stops.
+            <br />
+            <span className={styles.closingTitleAccent}>Neither Does Giving Back.</span>
+          </h2>
           <p className={styles.closingDescription}>
-            Every community experience is an opportunity to learn something new, meet inspiring
-            people, and take another step forward in my journey as a developer.
+            Every opportunity to learn, collaborate, and share knowledge is another step toward
+            building a stronger technology community.
           </p>
 
           <div className={styles.closingActions}>
-            <Link href="/" className={styles.btnPrimary}>
-              <ArrowLeft className="h-3.5 w-3.5" />
+            <Link href="/" className={styles.closingBtn}>
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back to portfolio
             </Link>
-            <a href="#experiences" className={styles.btnGhost}>
-              Revisit experiences
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+            <Link href="/contact" className={styles.closingLink}>
+              Get in touch
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
+
+          <p className={styles.closingMeta}>
+            DEVCON Manila · Hour of AI Philippines 2026
+          </p>
         </div>
       </section>
 
       {/* ══ FOOTER ══ */}
       <footer className={styles.footer}>
-        <div className="flex flex-col gap-5 py-9 sm:flex-row sm:items-center sm:justify-between">
-          <Link href="/" className="group flex items-center gap-2.5">
-            <div className="relative h-7 w-7 shrink-0">
-              <Image
-                src="/Image/Favicon/Favicon.png"
-                alt="Official Logo"
-                width={28}
-                height={28}
-                className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
-            <p className="text-lg font-black uppercase tracking-[-0.06em] transition-opacity group-hover:opacity-70">
-              RΣNZ
-            </p>
+        <div className={styles.footerInner}>
+          <Link href="/" className={styles.footerBrand}>
+            <Image
+              src="/Image/Favicon/Favicon.png"
+              alt=""
+              width={28}
+              height={28}
+              className={styles.footerLogo}
+            />
+            <span className={styles.footerWord}>RΣNZ</span>
           </Link>
+
           <VisitorCounter />
-          <div className="flex flex-wrap gap-4">
-            <Link
-              href="/gdg"
-              className="font-mono text-[10px] uppercase tracking-[0.16em] opacity-60 transition-colors hover:opacity-100"
-            >
+
+          <div className={styles.footerLinks}>
+            <Link href="/gdg" className={styles.footerLink}>
               ← GDG
             </Link>
-            <Link
-              href="/Gallery"
-              className="font-mono text-[10px] uppercase tracking-[0.16em] opacity-60 transition-colors hover:opacity-100"
-            >
+            <Link href="/Gallery" className={styles.footerLink}>
               ← Gallery
             </Link>
-            <Link
-              href="/"
-              className="font-mono text-[10px] uppercase tracking-[0.16em] opacity-60 transition-colors hover:opacity-100"
-            >
+            <Link href="/" className={styles.footerLink}>
               ← Back to Portfolio
             </Link>
           </div>

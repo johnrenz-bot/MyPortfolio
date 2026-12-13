@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import RevealOnScroll from "@/app/components/shared/RevealOnScroll";
 import HeroSection from "@/components/portfolio/home/HeroSection";
 import ProfessionalSnapshot from "@/components/portfolio/home/ProfessionalSnapshot";
@@ -9,6 +10,13 @@ import CertificationsSection from "@/components/portfolio/home/CertificationsSec
 import ExploreNavigation from "@/components/portfolio/home/ExploreNavigation";
 import ClosingSection from "@/components/portfolio/home/ClosingSection";
 import styles from "@/app/home.module.css";
+
+export const metadata: Metadata = {
+  title: { absolute: "John Renz Bandianon | Website & Software Developer" },
+  description:
+    "John Renz Bandianon is a website and software developer and BS Information Technology graduate building responsive web applications and systems across frontend, backend, APIs, and databases.",
+  alternates: { canonical: "/" },
+};
 
 /* ─────────────────────────────────────────────
    HOMEPAGE — John Renz Bandianon

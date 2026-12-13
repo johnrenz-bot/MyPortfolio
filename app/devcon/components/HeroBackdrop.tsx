@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 import styles from "../devcon.module.css";
 
-/* Animated technology hero backdrop: grid + drifting light +
-   floating geometric shapes. Gentle scroll parallax, reduced-motion safe. */
+/* Subtle technology backdrop: a fine grid, two restrained light fields,
+   and a single vertical accent. Motion is optional and reduced-motion safe. */
 
 function prefersReducedMotion(): boolean {
   if (typeof window === "undefined" || !window.matchMedia) return false;
@@ -24,8 +24,7 @@ export default function HeroBackdrop() {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = null;
-        const y = window.scrollY;
-        root.style.setProperty("--parallax", `${Math.min(y, 600) * 0.06}px`);
+        root.style.setProperty("--parallax", `${Math.min(window.scrollY, 600) * 0.035}px`);
       });
     };
 
@@ -39,14 +38,9 @@ export default function HeroBackdrop() {
   return (
     <div ref={ref} className={styles.heroBackdrop} aria-hidden="true">
       <div className={styles.heroGrid} />
-      <div className={styles.heroGlow} />
+      <div className={styles.heroGlowA} />
       <div className={styles.heroGlowB} />
-      <span className={`${styles.shape} ${styles.shapeCube} ${styles.shapeBlue}`} />
-      <span className={`${styles.shape} ${styles.shapeCubeSmall} ${styles.shapeViolet}`} />
-      <span className={`${styles.shape} ${styles.shapeRing} ${styles.shapeCyan}`} />
-      <span className={`${styles.shape} ${styles.shapeTri} ${styles.shapeBlue}`} />
-      <span className={`${styles.shape} ${styles.shapeDot} ${styles.shapeViolet}`} />
-      <span className={`${styles.shape} ${styles.shapeLine} ${styles.shapeCyan}`} />
+      <span className={styles.heroBeam} />
     </div>
   );
 }

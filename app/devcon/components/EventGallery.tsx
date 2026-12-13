@@ -5,11 +5,8 @@ import { ZoomIn } from "lucide-react";
 import { GALLERY_PHOTOS } from "../data";
 import styles from "../devcon.module.css";
 
-/* ─────────────────────────────────────────────
-   SECTION 04 — Event & activity gallery.
-   Masonry-style mixed proportions, hover zoom,
-   lightbox, captions, accessible labels.
-   ───────────────────────────────────────────── */
+/* Verified photographs from other DEVCON activities. The Hour of AI
+   gallery lives separately because its official photos are pending. */
 
 export default function EventGallery({ onOpen }: { onOpen: (id: string) => void }) {
   return (
@@ -26,15 +23,15 @@ export default function EventGallery({ onOpen }: { onOpen: (id: string) => void 
             className={styles.galleryButton}
           >
             <span
-              className="relative block w-full"
+              className={styles.galleryImage}
               style={{ aspectRatio: `${photo.w} / ${photo.h}` }}
             >
               <Image
                 src={photo.src}
                 alt={photo.alt}
                 fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
+                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
+                className="object-cover"
               />
             </span>
             <span className={styles.mediaZoom} aria-hidden="true">
@@ -42,11 +39,10 @@ export default function EventGallery({ onOpen }: { onOpen: (id: string) => void 
               Enlarge
             </span>
           </button>
+
           <figcaption className={styles.galleryCaption}>
-            <span className="block text-sm font-semibold leading-snug">{photo.caption}</span>
-            <span className="mt-0.5 block text-xs leading-snug" style={{ color: "var(--d-muted-2)" }}>
-              {photo.note ?? photo.group}
-            </span>
+            <span className={styles.galleryCaptionTitle}>{photo.caption}</span>
+            <span className={styles.galleryCaptionNote}>{photo.note ?? photo.group}</span>
           </figcaption>
         </figure>
       ))}

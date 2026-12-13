@@ -12,14 +12,14 @@ export default function SectionMarker({
   description?: string;
 }) {
   return (
-    <header className={styles.sectionMarker}>
-      <div className={styles.sectionMarkerRail}>
-        <span className={styles.sectionNumber}>{index}</span>
-        <span className={styles.sectionRule} aria-hidden="true" />
-        <span className={styles.sectionLabel}>{label}</span>
+    <header className={`reveal-left ${styles.sectionMarker}`}>
+      <div className={styles.markerRail}>
+        <span className={styles.markerIndex}>{index}</span>
+        <span className={styles.markerLine} aria-hidden="true" />
+        <span className={styles.markerLabel}>{label}</span>
       </div>
-      <h2 className={styles.sectionTitle}>{title}</h2>
-      {description ? <p className={styles.sectionDescription}>{description}</p> : null}
+      <h2 className={styles.markerTitle}>{title}</h2>
+      {description ? <p className={styles.markerDescription}>{description}</p> : null}
     </header>
   );
 }

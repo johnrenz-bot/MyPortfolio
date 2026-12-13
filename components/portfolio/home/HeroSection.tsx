@@ -34,7 +34,7 @@ export default function HeroSection() {
       <div className={styles.heroInner}>
         {/* top rail */}
         <div className={styles.heroRail}>
-          <span className={styles.editorialLabel}>01 / Introduction · Community · Code · Design</span>
+          <span className={styles.editorialLabel}>01 / Introduction · Web · Software · Systems</span>
           <span className={styles.heroRailRight}>BSIT · 2026 · Bulacan, Philippines</span>
         </div>
 
@@ -46,19 +46,27 @@ export default function HeroSection() {
             </p>
 
             <p className={`hero-enter hero-enter-d1 ${styles.roleLine}`}>
-              {PORTFOLIO_META.role}
+              Website Developer · Software Developer · BSIT Graduate
             </p>
 
             <h1 id="hero-heading" className={`hero-enter hero-enter-d2 ${styles.heroTitle}`}>
-              Designing Experiences.
+              Building Websites.
               <br />
-              <span className={styles.heroTitleMuted}>Building What Matters.</span>
+              Developing Systems.
+              <br />
+              <span className={styles.heroTitleMuted}>Creating Solutions.</span>
             </h1>
 
             <p className={`hero-enter hero-enter-d3 ${styles.heroDescription}`}>
-              Recent BSIT graduate with hands-on experience in software development, UI/UX design,
-              and quality assurance. I turn ideas into thoughtful digital experiences through
-              design, code, and continuous learning.
+              I&apos;m a recent BS Information Technology graduate with hands-on experience in
+              website development, software projects, and web-based systems. I work across
+              frontend and backend technologies, building functional applications that connect
+              thoughtful interfaces, application logic, APIs, and databases.
+              <br />
+              <br />
+              Through academic projects, personal development, and internship experience,
+              I&apos;ve gained practical experience in developing solutions, solving technical
+              problems, and continuously improving my skills.
             </p>
 
             {/* actions */}
@@ -79,7 +87,7 @@ export default function HeroSection() {
               <span className={styles.pulseDot} aria-hidden="true" />
               <span>{PORTFOLIO_META.availability}</span>
               <span className={styles.indicatorDivider} aria-hidden="true" />
-              <span>Recent BSIT graduate</span>
+              <span>Web &amp; software development</span>
             </div>
           </div>
 
